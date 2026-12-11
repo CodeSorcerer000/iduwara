@@ -1,3 +1,5 @@
+const OWNER_PHONE = "94713445642"; // WhatsApp number (country code + number, digits only)
+
 document.addEventListener("DOMContentLoaded", () => {
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
@@ -89,32 +91,37 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const button = formEl.querySelector(".send-button");
-      const original = button.innerHTML;
-      button.disabled = true;
-      button.innerHTML = 'Sending… <i class="bi bi-hourglass-split"></i>';
-
-      fetch(formEl.action, {
-        method: "POST",
-        headers: { "X-Requested-With": "fetch", "Accept": "application/json" },
-        body: new FormData(formEl)
-      })
-        .then((response) => response.json().catch(() => ({ ok: false })))
-        .then((result) => {
-          statusEl.textContent = result.message ||
-            (result.ok ? "Your message has been sent." : "Something went wrong. Please try again.");
-          if (result.ok) {
-            formEl.reset();
-            formEl.querySelectorAll(".form-field").forEach((f) => f.classList.remove("invalid"));
-          }
-        })
-        .catch(() => {
-          statusEl.textContent = "Network error. Please check your connection and try again.";
-        })
-        .finally(() => {
-          button.disabled = false;
-          button.innerHTML = original;
-        });
+      // Static site: no server, so open WhatsApp with the message pre-filled.
+      const v = (id) => (document.getElementById(id)?.value || "").trim();
+      let text;
+      if (formEl.dataset.kind === "appointment") {
+        text = [
+          "*Appointment request*",
+          "Name: " + v("appt-name"),
+          "Phone: " + v("appt-phone"),
+          v("appt-email") ? "Email: " + v("appt-email") : "",
+          "Date: " + v("appt-date"),
+          "Time: " + v("appt-time") + " (Sri Lanka time)",
+          "Meeting: " + v("appt-type"),
+          "Topic: " + v("appt-topic"),
+          v("appt-note") ? "Note: " + v("appt-note") : ""
+        ].filter(Boolean).join("\n");
+      } else {
+        text = [
+          "*New message from portfolio*",
+          "Name: " + v("name"),
+          "Email: " + v("email"),
+          "Phone: " + v("phone"),
+          "Topic: " + v("subject"),
+          "",
+          v("message")
+        ].join("\n");
+      }
+      const url = "https://wa.me/" + OWNER_PHONE + "?text=" + encodeURIComponent(text.slice(0, 1500));
+      window.open(url, "_blank", "noopener");
+      statusEl.textContent = "Opening WhatsApp… press send there to deliver your message.";
+      formEl.reset();
+      formEl.querySelectorAll(".form-field").forEach((f) => f.classList.remove("invalid"));
     });
   }
 
@@ -125,6 +132,15 @@ document.addEventListener("DOMContentLoaded", () => {
     subject: requiredRule("Please choose a topic."),
     message: (value) => value.trim().length >= 10 ? "" : "Please write at least 10 characters."
   });
+
+  const apptDate = document.getElementById("appt-date");
+  if (apptDate) {
+    const fmt = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const today = new Date();
+    const max = new Date(); max.setDate(max.getDate() + 90);
+    apptDate.min = fmt(today);
+    apptDate.max = fmt(max);
+  }
 
   setupAjaxForm(document.getElementById("appointment-form"), {
     "appt-name": nameRule,

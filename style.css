@@ -675,3 +675,6 @@ img { max-width: 100%; display: block; }
 .cert-modal .modal-footer { gap: 24px; }
 @media (max-width: 900px) { .cert-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .cert-grid { grid-template-columns: 1fr; } .cert-frame { height: 60vh; } .cert-modal .modal-body { padding: 8px 14px; } }
+
+/* static-site: make the hidden attribute always win */
+[hidden] { display: none !important; }
