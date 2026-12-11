@@ -27,10 +27,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ---------- Scroll Navigation Active State ---------- */
+  // Only in-page "#hash" links take part in scroll-spy. Links to other pages
+  // (e.g. certificate.html) keep the "active" class set in the HTML; before,
+  // they lost it as soon as any section scrolled into view.
   const sections = document.querySelectorAll("section[id]");
-  const links = document.querySelectorAll(".nav-link");
+  const links = document.querySelectorAll('.nav-link[href^="#"]');
 
-  if ("IntersectionObserver" in window) {
+  if (links.length && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;

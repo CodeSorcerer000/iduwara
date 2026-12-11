@@ -3,520 +3,662 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ff6b0b">
-    <meta name="description" content="Portfolio of P.M.S.V. INDUWRA — creative digital work, projects, and contact details.">
+    <meta name="theme-color" content="#f25c05">
+    <meta name="description" content="Certificates earned by P.M.S.V. INDUWRA — ethical hacking, malware analysis, web design, cloud, 5G and more. View each certificate or download the PDF.">
     <title>Certificates — P.M.S.V. INDUWRA</title>
 
-    <!-- Bootstrap, Bootstrap Icons, and Tailwind CDN -->
+    <!-- Bootstrap (modal) + Bootstrap Icons. Tailwind CDN removed: no Tailwind classes were used on this page. -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script>
-      tailwind.config = { theme: { extend: { colors: { ember: '#ff6b0b', ink: '#102b35' } } } };
-    </script>
 </head>
-<body>
-<section class="hero-section articles-hero" id="home">
+<body class="cert-page">
+<a class="skip-link" href="#certificates">Skip to certificates</a>
+
+<header class="hero-section articles-hero cert-hero" id="home">
+    <!-- decorative aurora + grain + shapes -->
+    <div class="cert-hero-art" aria-hidden="true">
+        <span class="cert-shape s-ring"></span>
+        <span class="cert-shape s-dot"></span>
+        <span class="cert-shape s-sq"></span>
+    </div>
+
     <nav class="topbar" aria-label="Main navigation">
         <a class="brand" href="index.html">P.M.S.V. INDUWRA</a>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
             <i class="bi bi-list"></i>
         </button>
         <div class="nav-links" id="navLinks">
             <a class="nav-link" href="index.html#home">Home</a>
             <a class="nav-link" href="index.html#about">About Me</a>
             <a class="nav-link" href="work.html">Selected Work</a>
-            <a class="nav-link active" href="certificate.html">Certificate</a>
+            <a class="nav-link active" href="certificate.html" aria-current="page">Certificate</a>
             <a class="nav-link" href="articles.html">Articles</a>
             <a class="nav-link" href="index.html#contact">Contact</a>
         </div>
         <a class="contact-pill" href="index.html#appointment">Appointment</a>
     </nav>
 
-    <div class="articles-hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> CERTIFICATES</p>
-        <h1>Learning that<br><em>I can prove.</em></h1>
-        <p>Courses, programmes and qualifications I have completed. Open any certificate to see it in full, or download the PDF.</p>
-    </div>
-</section>
+    <div class="cert-hero-inner">
+        <div class="articles-hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> CERTIFICATES</p>
+            <h1>Learning that<br><em>I can prove.</em></h1>
+            <p>Courses, programmes and qualifications I have completed. Open any certificate to see it in full, or download the PDF.</p>
+            <ul class="cert-stats" aria-label="Certificate summary">
+                <li><strong>16</strong><span>Certificates</span></li>
+                <li><strong>2</strong><span>Providers</span></li>
+                <li><strong>2022–25</strong><span>Timeline</span></li>
+            </ul>
+        </div>
 
-<main class="site-content">
-    <section class="articles-section" id="certificates">
+        <div class="cert-fan" aria-hidden="true">
+            <img class="f-a" src="certificates/previews/ethical-hacking-workshop-thumb.jpg" width="562" height="397" alt="">
+            <img class="f-c" src="certificates/previews/malware-analysis-and-development-thumb.jpg" width="562" height="397" alt="">
+            <img class="f-b" src="certificates/previews/free-javascript-thumb.jpg" width="397" height="548" alt="">
+            <span class="cert-seal"><i class="bi bi-patch-check-fill"></i></span>
+        </div>
+    </div>
+
+    <div class="cert-ribbon" aria-hidden="true">
+        <div class="cert-track">
+            <span>Ethical Hacking</span><span>Web Design</span><span>Cloud Computing</span><span>5G &amp; GSM</span><span>AutoCAD</span><span>CorelDraw</span><span>JavaScript</span><span>eCommerce</span><span>Malware Analysis</span><span>Multimedia</span><span>Ethical Hacking</span><span>Web Design</span><span>Cloud Computing</span><span>5G &amp; GSM</span><span>AutoCAD</span><span>CorelDraw</span><span>JavaScript</span><span>eCommerce</span><span>Malware Analysis</span><span>Multimedia</span>
+        </div>
+    </div>
+</header>
+
+<main class="site-content" id="main">
+    <section class="articles-section cert-section" id="certificates" aria-labelledby="certHeading">
         <div class="section-kicker">CERTIFICATES / PDF</div>
 
-        <p class="articles-count">16 certificates</p>
+        <div class="section-heading">
+            <h2 id="certHeading">Every <span>certificate,</span> in one place.</h2>
+            <p>Filter by topic or search by name. Each card opens a full preview.</p>
+        </div>
 
-        <div class="cert-grid">
-            <article class="cert-card">
-                <button type="button" class="cert-thumb cert-open cert-wide" data-url="certificates/ethical-hacking-workshop.pdf" data-preview="certificates/previews/ethical-hacking-workshop.jpg" data-title="Ethical Hacking Workshop" aria-label="View certificate: Ethical Hacking Workshop">
-                    <img src="certificates/previews/ethical-hacking-workshop-thumb.jpg" alt="Certificate preview: Ethical Hacking Workshop" loading="lazy">
+        <div class="articles-toolbar cert-toolbar">
+            <div class="topic-pills" role="group" aria-label="Filter certificates by topic">
+                <button type="button" class="topic-pill active" data-filter="all" aria-pressed="true"><i class="bi bi-stars" aria-hidden="true"></i> All <span class="pill-n">16</span></button>
+                <button type="button" class="topic-pill" data-filter="security" aria-pressed="false"><i class="bi bi-shield-lock" aria-hidden="true"></i> Security <span class="pill-n">2</span></button>
+                <button type="button" class="topic-pill" data-filter="web" aria-pressed="false"><i class="bi bi-globe2" aria-hidden="true"></i> Web <span class="pill-n">4</span></button>
+                <button type="button" class="topic-pill" data-filter="design" aria-pressed="false"><i class="bi bi-palette" aria-hidden="true"></i> Design <span class="pill-n">3</span></button>
+                <button type="button" class="topic-pill" data-filter="networks" aria-pressed="false"><i class="bi bi-broadcast" aria-hidden="true"></i> Networks &amp; Cloud <span class="pill-n">3</span></button>
+                <button type="button" class="topic-pill" data-filter="business" aria-pressed="false"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> Business &amp; Core <span class="pill-n">4</span></button>
+            </div>
+            <div class="article-search">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <label class="visually-hidden" for="certSearch">Search certificates</label>
+                <input type="search" id="certSearch" placeholder="Search certificates…" autocomplete="off">
+            </div>
+        </div>
+
+        <p class="cert-count" id="certCount" role="status" aria-live="polite">16 certificates</p>
+
+        <div class="cert-grid" id="certGrid">
+            <article class="cert-card tint-security" data-cat="security" data-search="ethical hacking workshop extraordinary thinkers (pvt) ltd security january 2025" style="--i:0">
+                <a class="cert-thumb cert-open" href="certificates/ethical-hacking-workshop.pdf" target="_blank" rel="noopener" data-title="Ethical Hacking Workshop" data-preview="certificates/previews/ethical-hacking-workshop.jpg" data-provider="Extraordinary Thinkers (Pvt) Ltd" data-date="January 2025" data-size="1.4 MB" data-url="certificates/ethical-hacking-workshop.pdf" aria-label="View certificate: Ethical Hacking Workshop">
+                    <img src="certificates/previews/ethical-hacking-workshop-thumb.jpg" width="562" height="397" alt="Certificate preview: Ethical Hacking Workshop" loading="lazy" decoding="async">
                     <span class="cert-num">01</span>
                     <span class="cert-badge">PDF</span>
-                    <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
-                </button>
+                    <span class="cert-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                </a>
                 <div class="cert-body">
+                    <p class="cert-cat"><i class="bi bi-shield-lock" aria-hidden="true"></i> Security</p>
                     <h3>Ethical Hacking Workshop</h3>
                     <p class="cert-meta">
-                        <span>Extraordinary Thinkers (Pvt) Ltd</span>
-                        <span>January 2025</span>
-                        <span>1.4 MB</span>
+                        <span><i class="bi bi-building" aria-hidden="true"></i> Extraordinary Thinkers (Pvt) Ltd</span>
+                        <span><i class="bi bi-calendar3" aria-hidden="true"></i> January 2025</span>
+                        <span><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> 1.4 MB</span>
                     </p>
                     <div class="cert-actions">
-                        <button type="button" class="cert-view" data-url="certificates/ethical-hacking-workshop.pdf" data-preview="certificates/previews/ethical-hacking-workshop.jpg" data-title="Ethical Hacking Workshop">
-                            <i class="bi bi-eye"></i> View
-                        </button>
-                        <a class="cert-download" href="certificates/ethical-hacking-workshop.pdf" download>
-                            <i class="bi bi-download"></i> Download
+                        <a class="cert-view cert-open" href="certificates/ethical-hacking-workshop.pdf" target="_blank" rel="noopener" data-title="Ethical Hacking Workshop" data-preview="certificates/previews/ethical-hacking-workshop.jpg" data-provider="Extraordinary Thinkers (Pvt) Ltd" data-date="January 2025" data-size="1.4 MB" data-url="certificates/ethical-hacking-workshop.pdf">
+                            <i class="bi bi-eye" aria-hidden="true"></i> View
+                        </a>
+                        <a class="cert-download" href="certificates/ethical-hacking-workshop.pdf" download aria-label="Download PDF: Ethical Hacking Workshop">
+                            <i class="bi bi-download" aria-hidden="true"></i> Download
                         </a>
                     </div>
                 </div>
             </article>
-            <article class="cert-card">
-                <button type="button" class="cert-thumb cert-open cert-wide" data-url="certificates/malware-analysis-and-development.pdf" data-preview="certificates/previews/malware-analysis-and-development.jpg" data-title="Malware Analysis and Development Course" aria-label="View certificate: Malware Analysis and Development Course">
-                    <img src="certificates/previews/malware-analysis-and-development-thumb.jpg" alt="Certificate preview: Malware Analysis and Development Course" loading="lazy">
+            <article class="cert-card tint-security" data-cat="security" data-search="malware analysis and development course extraordinary thinkers (pvt) ltd security september 2024" style="--i:1">
+                <a class="cert-thumb cert-open" href="certificates/malware-analysis-and-development.pdf" target="_blank" rel="noopener" data-title="Malware Analysis and Development Course" data-preview="certificates/previews/malware-analysis-and-development.jpg" data-provider="Extraordinary Thinkers (Pvt) Ltd" data-date="September 2024" data-size="2.9 MB" data-url="certificates/malware-analysis-and-development.pdf" aria-label="View certificate: Malware Analysis and Development Course">
+                    <img src="certificates/previews/malware-analysis-and-development-thumb.jpg" width="562" height="397" alt="Certificate preview: Malware Analysis and Development Course" loading="lazy" decoding="async">
                     <span class="cert-num">02</span>
                     <span class="cert-badge">PDF</span>
-                    <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
-                </button>
+                    <span class="cert-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                </a>
                 <div class="cert-body">
+                    <p class="cert-cat"><i class="bi bi-shield-lock" aria-hidden="true"></i> Security</p>
                     <h3>Malware Analysis and Development Course</h3>
                     <p class="cert-meta">
-                        <span>Extraordinary Thinkers (Pvt) Ltd</span>
-                        <span>September 2024</span>
-                        <span>2.9 MB</span>
+                        <span><i class="bi bi-building" aria-hidden="true"></i> Extraordinary Thinkers (Pvt) Ltd</span>
+                        <span><i class="bi bi-calendar3" aria-hidden="true"></i> September 2024</span>
+                        <span><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> 2.9 MB</span>
                     </p>
                     <div class="cert-actions">
-                        <button type="button" class="cert-view" data-url="certificates/malware-analysis-and-development.pdf" data-preview="certificates/previews/malware-analysis-and-development.jpg" data-title="Malware Analysis and Development Course">
-                            <i class="bi bi-eye"></i> View
-                        </button>
-                        <a class="cert-download" href="certificates/malware-analysis-and-development.pdf" download>
-                            <i class="bi bi-download"></i> Download
+                        <a class="cert-view cert-open" href="certificates/malware-analysis-and-development.pdf" target="_blank" rel="noopener" data-title="Malware Analysis and Development Course" data-preview="certificates/previews/malware-analysis-and-development.jpg" data-provider="Extraordinary Thinkers (Pvt) Ltd" data-date="September 2024" data-size="2.9 MB" data-url="certificates/malware-analysis-and-development.pdf">
+                            <i class="bi bi-eye" aria-hidden="true"></i> View
+                        </a>
+                        <a class="cert-download" href="certificates/malware-analysis-and-development.pdf" download aria-label="Download PDF: Malware Analysis and Development Course">
+                            <i class="bi bi-download" aria-hidden="true"></i> Download
                         </a>
                     </div>
                 </div>
             </article>
-            <article class="cert-card">
-                <button type="button" class="cert-thumb cert-open" data-url="certificates/free-javascript.pdf" data-preview="certificates/previews/free-javascript.jpg" data-title="Free JavaScript" aria-label="View certificate: Free JavaScript">
-                    <img src="certificates/previews/free-javascript-thumb.jpg" alt="Certificate preview: Free JavaScript" loading="lazy">
+            <article class="cert-card tint-web" data-cat="web" data-search="free javascript eacademy web january 2023" style="--i:2">
+                <a class="cert-thumb cert-open" href="certificates/free-javascript.pdf" target="_blank" rel="noopener" data-title="Free JavaScript" data-preview="certificates/previews/free-javascript.jpg" data-provider="eAcademy" data-date="January 2023" data-size="344 KB" data-url="certificates/free-javascript.pdf" aria-label="View certificate: Free JavaScript">
+                    <img src="certificates/previews/free-javascript-thumb.jpg" width="397" height="548" alt="Certificate preview: Free JavaScript" loading="lazy" decoding="async">
                     <span class="cert-num">03</span>
                     <span class="cert-badge">PDF</span>
-                    <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
-                </button>
+                    <span class="cert-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                </a>
                 <div class="cert-body">
+                    <p class="cert-cat"><i class="bi bi-globe2" aria-hidden="true"></i> Web</p>
                     <h3>Free JavaScript</h3>
                     <p class="cert-meta">
-                        <span>eAcademy</span>
-                        <span>January 2023</span>
-                        <span>344 KB</span>
+                        <span><i class="bi bi-building" aria-hidden="true"></i> eAcademy</span>
+                        <span><i class="bi bi-calendar3" aria-hidden="true"></i> January 2023</span>
+                        <span><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> 344 KB</span>
                     </p>
                     <div class="cert-actions">
-                        <button type="button" class="cert-view" data-url="certificates/free-javascript.pdf" data-preview="certificates/previews/free-javascript.jpg" data-title="Free JavaScript">
-                            <i class="bi bi-eye"></i> View
-                        </button>
-                        <a class="cert-download" href="certificates/free-javascript.pdf" download>
-                            <i class="bi bi-download"></i> Download
+                        <a class="cert-view cert-open" href="certificates/free-javascript.pdf" target="_blank" rel="noopener" data-title="Free JavaScript" data-preview="certificates/previews/free-javascript.jpg" data-provider="eAcademy" data-date="January 2023" data-size="344 KB" data-url="certificates/free-javascript.pdf">
+                            <i class="bi bi-eye" aria-hidden="true"></i> View
+                        </a>
+                        <a class="cert-download" href="certificates/free-javascript.pdf" download aria-label="Download PDF: Free JavaScript">
+                            <i class="bi bi-download" aria-hidden="true"></i> Download
                         </a>
                     </div>
                 </div>
             </article>
-            <article class="cert-card">
-                <button type="button" class="cert-thumb cert-open" data-url="certificates/fundamentals-of-multimedia.pdf" data-preview="certificates/previews/fundamentals-of-multimedia.jpg" data-title="Fundamentals of Multimedia" aria-label="View certificate: Fundamentals of Multimedia">
-                    <img src="certificates/previews/fundamentals-of-multimedia-thumb.jpg" alt="Certificate preview: Fundamentals of Multimedia" loading="lazy">
+            <article class="cert-card tint-design" data-cat="design" data-search="fundamentals of multimedia eacademy design january 2023" style="--i:3">
+                <a class="cert-thumb cert-open" href="certificates/fundamentals-of-multimedia.pdf" target="_blank" rel="noopener" data-title="Fundamentals of Multimedia" data-preview="certificates/previews/fundamentals-of-multimedia.jpg" data-provider="eAcademy" data-date="January 2023" data-size="344 KB" data-url="certificates/fundamentals-of-multimedia.pdf" aria-label="View certificate: Fundamentals of Multimedia">
+                    <img src="certificates/previews/fundamentals-of-multimedia-thumb.jpg" width="397" height="548" alt="Certificate preview: Fundamentals of Multimedia" loading="lazy" decoding="async">
                     <span class="cert-num">04</span>
                     <span class="cert-badge">PDF</span>
-                    <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
-                </button>
+                    <span class="cert-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                </a>
                 <div class="cert-body">
+                    <p class="cert-cat"><i class="bi bi-palette" aria-hidden="true"></i> Design</p>
                     <h3>Fundamentals of Multimedia</h3>
                     <p class="cert-meta">
-                        <span>eAcademy</span>
-                        <span>January 2023</span>
-                        <span>344 KB</span>
+                        <span><i class="bi bi-building" aria-hidden="true"></i> eAcademy</span>
+                        <span><i class="bi bi-calendar3" aria-hidden="true"></i> January 2023</span>
+                        <span><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> 344 KB</span>
                     </p>
                     <div class="cert-actions">
-                        <button type="button" class="cert-view" data-url="certificates/fundamentals-of-multimedia.pdf" data-preview="certificates/previews/fundamentals-of-multimedia.jpg" data-title="Fundamentals of Multimedia">
-                            <i class="bi bi-eye"></i> View
-                        </button>
-                        <a class="cert-download" href="certificates/fundamentals-of-multimedia.pdf" download>
-                            <i class="bi bi-download"></i> Download
+                        <a class="cert-view cert-open" href="certificates/fundamentals-of-multimedia.pdf" target="_blank" rel="noopener" data-title="Fundamentals of Multimedia" data-preview="certificates/previews/fundamentals-of-multimedia.jpg" data-provider="eAcademy" data-date="January 2023" data-size="344 KB" data-url="certificates/fundamentals-of-multimedia.pdf">
+                            <i class="bi bi-eye" aria-hidden="true"></i> View
+                        </a>
+                        <a class="cert-download" href="certificates/fundamentals-of-multimedia.pdf" download aria-label="Download PDF: Fundamentals of Multimedia">
+                            <i class="bi bi-download" aria-hidden="true"></i> Download
                         </a>
                     </div>
                 </div>
             </article>
-            <article class="cert-card">
-                <button type="button" class="cert-thumb cert-open" data-url="certificates/fundamentals-of-gsm.pdf" data-preview="certificates/previews/fundamentals-of-gsm.jpg" data-title="Fundamentals of GSM" aria-label="View certificate: Fundamentals of GSM">
-                    <img src="certificates/previews/fundamentals-of-gsm-thumb.jpg" alt="Certificate preview: Fundamentals of GSM" loading="lazy">
+            <article class="cert-card tint-networks" data-cat="networks" data-search="fundamentals of gsm eacademy networks &amp; cloud december 2022" style="--i:4">
+                <a class="cert-thumb cert-open" href="certificates/fundamentals-of-gsm.pdf" target="_blank" rel="noopener" data-title="Fundamentals of GSM" data-preview="certificates/previews/fundamentals-of-gsm.jpg" data-provider="eAcademy" data-date="December 2022" data-size="345 KB" data-url="certificates/fundamentals-of-gsm.pdf" aria-label="View certificate: Fundamentals of GSM">
+                    <img src="certificates/previews/fundamentals-of-gsm-thumb.jpg" width="397" height="548" alt="Certificate preview: Fundamentals of GSM" loading="lazy" decoding="async">
                     <span class="cert-num">05</span>
                     <span class="cert-badge">PDF</span>
-                    <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
-                </button>
+                    <span class="cert-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                </a>
                 <div class="cert-body">
+                    <p class="cert-cat"><i class="bi bi-broadcast" aria-hidden="true"></i> Networks &amp; Cloud</p>
                     <h3>Fundamentals of GSM</h3>
                     <p class="cert-meta">
-                        <span>eAcademy</span>
-                        <span>December 2022</span>
-                        <span>345 KB</span>
+                        <span><i class="bi bi-building" aria-hidden="true"></i> eAcademy</span>
+                        <span><i class="bi bi-calendar3" aria-hidden="true"></i> December 2022</span>
+                        <span><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> 345 KB</span>
                     </p>
                     <div class="cert-actions">
-                        <button type="button" class="cert-view" data-url="certificates/fundamentals-of-gsm.pdf" data-preview="certificates/previews/fundamentals-of-gsm.jpg" data-title="Fundamentals of GSM">
-                            <i class="bi bi-eye"></i> View
-                        </button>
-                        <a class="cert-download" href="certificates/fundamentals-of-gsm.pdf" download>
-                            <i class="bi bi-download"></i> Download
+                        <a class="cert-view cert-open" href="certificates/fundamentals-of-gsm.pdf" target="_blank" rel="noopener" data-title="Fundamentals of GSM" data-preview="certificates/previews/fundamentals-of-gsm.jpg" data-provider="eAcademy" data-date="December 2022" data-size="345 KB" data-url="certificates/fundamentals-of-gsm.pdf">
+                            <i class="bi bi-eye" aria-hidden="true"></i> View
+                        </a>
+                        <a class="cert-download" href="certificates/fundamentals-of-gsm.pdf" download aria-label="Download PDF: Fundamentals of GSM">
+                            <i class="bi bi-download" aria-hidden="true"></i> Download
                         </a>
                     </div>
                 </div>
             </article>
-            <article class="cert-card">
-                <button type="button" class="cert-thumb cert-open" data-url="certificates/autocad-2016-2d-3d-drawing.pdf" data-preview="certificates/previews/autocad-2016-2d-3d-drawing.jpg" data-title="AutoCAD 2016 2D &amp; 3D Drawing" aria-label="View certificate: AutoCAD 2016 2D &amp; 3D Drawing">
-                    <img src="certificates/previews/autocad-2016-2d-3d-drawing-thumb.jpg" alt="Certificate preview: AutoCAD 2016 2D &amp; 3D Drawing" loading="lazy">
+            <article class="cert-card tint-design" data-cat="design" data-search="autocad 2016 2d &amp; 3d drawing eacademy design november 2022" style="--i:5">
+                <a class="cert-thumb cert-open" href="certificates/autocad-2016-2d-3d-drawing.pdf" target="_blank" rel="noopener" data-title="AutoCAD 2016 2D &amp; 3D Drawing" data-preview="certificates/previews/autocad-2016-2d-3d-drawing.jpg" data-provider="eAcademy" data-date="November 2022" data-size="346 KB" data-url="certificates/autocad-2016-2d-3d-drawing.pdf" aria-label="View certificate: AutoCAD 2016 2D &amp; 3D Drawing">
+                    <img src="certificates/previews/autocad-2016-2d-3d-drawing-thumb.jpg" width="397" height="548" alt="Certificate preview: AutoCAD 2016 2D &amp; 3D Drawing" loading="lazy" decoding="async">
                     <span class="cert-num">06</span>
                     <span class="cert-badge">PDF</span>
-                    <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
-                </button>
+                    <span class="cert-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                </a>
                 <div class="cert-body">
+                    <p class="cert-cat"><i class="bi bi-palette" aria-hidden="true"></i> Design</p>
                     <h3>AutoCAD 2016 2D &amp; 3D Drawing</h3>
                     <p class="cert-meta">
-                        <span>eAcademy</span>
-                        <span>November 2022</span>
-                        <span>346 KB</span>
+                        <span><i class="bi bi-building" aria-hidden="true"></i> eAcademy</span>
+                        <span><i class="bi bi-calendar3" aria-hidden="true"></i> November 2022</span>
+                        <span><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> 346 KB</span>
                     </p>
                     <div class="cert-actions">
-                        <button type="button" class="cert-view" data-url="certificates/autocad-2016-2d-3d-drawing.pdf" data-preview="certificates/previews/autocad-2016-2d-3d-drawing.jpg" data-title="AutoCAD 2016 2D &amp; 3D Drawing">
-                            <i class="bi bi-eye"></i> View
-                        </button>
-                        <a class="cert-download" href="certificates/autocad-2016-2d-3d-drawing.pdf" download>
-                            <i class="bi bi-download"></i> Download
+                        <a class="cert-view cert-open" href="certificates/autocad-2016-2d-3d-drawing.pdf" target="_blank" rel="noopener" data-title="AutoCAD 2016 2D &amp; 3D Drawing" data-preview="certificates/previews/autocad-2016-2d-3d-drawing.jpg" data-provider="eAcademy" data-date="November 2022" data-size="346 KB" data-url="certificates/autocad-2016-2d-3d-drawing.pdf">
+                            <i class="bi bi-eye" aria-hidden="true"></i> View
+                        </a>
+                        <a class="cert-download" href="certificates/autocad-2016-2d-3d-drawing.pdf" download aria-label="Download PDF: AutoCAD 2016 2D &amp; 3D Drawing">
+                            <i class="bi bi-download" aria-hidden="true"></i> Download
                         </a>
                     </div>
                 </div>
             </article>
-            <article class="cert-card">
-                <button type="button" class="cert-thumb cert-open" data-url="certificates/algorithm-and-flow-chart.pdf" data-preview="certificates/previews/algorithm-and-flow-chart.jpg" data-title="Algorithm and Flow Chart" aria-label="View certificate: Algorithm and Flow Chart">
-                    <img src="certificates/previews/algorithm-and-flow-chart-thumb.jpg" alt="Certificate preview: Algorithm and Flow Chart" loading="lazy">
+            <article class="cert-card tint-business" data-cat="business" data-search="algorithm and flow chart eacademy business &amp; core november 2022" style="--i:6">
+                <a class="cert-thumb cert-open" href="certificates/algorithm-and-flow-chart.pdf" target="_blank" rel="noopener" data-title="Algorithm and Flow Chart" data-preview="certificates/previews/algorithm-and-flow-chart.jpg" data-provider="eAcademy" data-date="November 2022" data-size="345 KB" data-url="certificates/algorithm-and-flow-chart.pdf" aria-label="View certificate: Algorithm and Flow Chart">
+                    <img src="certificates/previews/algorithm-and-flow-chart-thumb.jpg" width="397" height="548" alt="Certificate preview: Algorithm and Flow Chart" loading="lazy" decoding="async">
                     <span class="cert-num">07</span>
                     <span class="cert-badge">PDF</span>
-                    <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
-                </button>
+                    <span class="cert-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                </a>
                 <div class="cert-body">
+                    <p class="cert-cat"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> Business &amp; Core</p>
                     <h3>Algorithm and Flow Chart</h3>
                     <p class="cert-meta">
-                        <span>eAcademy</span>
-                        <span>November 2022</span>
-                        <span>345 KB</span>
+                        <span><i class="bi bi-building" aria-hidden="true"></i> eAcademy</span>
+                        <span><i class="bi bi-calendar3" aria-hidden="true"></i> November 2022</span>
+                        <span><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> 345 KB</span>
                     </p>
                     <div class="cert-actions">
-                        <button type="button" class="cert-view" data-url="certificates/algorithm-and-flow-chart.pdf" data-preview="certificates/previews/algorithm-and-flow-chart.jpg" data-title="Algorithm and Flow Chart">
-                            <i class="bi bi-eye"></i> View
-                        </button>
-                        <a class="cert-download" href="certificates/algorithm-and-flow-chart.pdf" download>
-                            <i class="bi bi-download"></i> Download
+                        <a class="cert-view cert-open" href="certificates/algorithm-and-flow-chart.pdf" target="_blank" rel="noopener" data-title="Algorithm and Flow Chart" data-preview="certificates/previews/algorithm-and-flow-chart.jpg" data-provider="eAcademy" data-date="November 2022" data-size="345 KB" data-url="certificates/algorithm-and-flow-chart.pdf">
+                            <i class="bi bi-eye" aria-hidden="true"></i> View
+                        </a>
+                        <a class="cert-download" href="certificates/algorithm-and-flow-chart.pdf" download aria-label="Download PDF: Algorithm and Flow Chart">
+                            <i class="bi bi-download" aria-hidden="true"></i> Download
                         </a>
                     </div>
                 </div>
             </article>
-            <article class="cert-card">
-                <button type="button" class="cert-thumb cert-open" data-url="certificates/information-systems-and-technology.pdf" data-preview="certificates/previews/information-systems-and-technology.jpg" data-title="Information Systems &amp; Technology" aria-label="View certificate: Information Systems &amp; Technology">
-                    <img src="certificates/previews/information-systems-and-technology-thumb.jpg" alt="Certificate preview: Information Systems &amp; Technology" loading="lazy">
+            <article class="cert-card tint-business" data-cat="business" data-search="information systems &amp; technology eacademy business &amp; core november 2022" style="--i:7">
+                <a class="cert-thumb cert-open" href="certificates/information-systems-and-technology.pdf" target="_blank" rel="noopener" data-title="Information Systems &amp; Technology" data-preview="certificates/previews/information-systems-and-technology.jpg" data-provider="eAcademy" data-date="November 2022" data-size="347 KB" data-url="certificates/information-systems-and-technology.pdf" aria-label="View certificate: Information Systems &amp; Technology">
+                    <img src="certificates/previews/information-systems-and-technology-thumb.jpg" width="397" height="548" alt="Certificate preview: Information Systems &amp; Technology" loading="lazy" decoding="async">
                     <span class="cert-num">08</span>
                     <span class="cert-badge">PDF</span>
-                    <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
-                </button>
+                    <span class="cert-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                </a>
                 <div class="cert-body">
+                    <p class="cert-cat"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> Business &amp; Core</p>
                     <h3>Information Systems &amp; Technology</h3>
                     <p class="cert-meta">
-                        <span>eAcademy</span>
-                        <span>November 2022</span>
-                        <span>347 KB</span>
+                        <span><i class="bi bi-building" aria-hidden="true"></i> eAcademy</span>
+                        <span><i class="bi bi-calendar3" aria-hidden="true"></i> November 2022</span>
+                        <span><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> 347 KB</span>
                     </p>
                     <div class="cert-actions">
-                        <button type="button" class="cert-view" data-url="certificates/information-systems-and-technology.pdf" data-preview="certificates/previews/information-systems-and-technology.jpg" data-title="Information Systems &amp; Technology">
-                            <i class="bi bi-eye"></i> View
-                        </button>
-                        <a class="cert-download" href="certificates/information-systems-and-technology.pdf" download>
-                            <i class="bi bi-download"></i> Download
+                        <a class="cert-view cert-open" href="certificates/information-systems-and-technology.pdf" target="_blank" rel="noopener" data-title="Information Systems &amp; Technology" data-preview="certificates/previews/information-systems-and-technology.jpg" data-provider="eAcademy" data-date="November 2022" data-size="347 KB" data-url="certificates/information-systems-and-technology.pdf">
+                            <i class="bi bi-eye" aria-hidden="true"></i> View
+                        </a>
+                        <a class="cert-download" href="certificates/information-systems-and-technology.pdf" download aria-label="Download PDF: Information Systems &amp; Technology">
+                            <i class="bi bi-download" aria-hidden="true"></i> Download
                         </a>
                     </div>
                 </div>
             </article>
-            <article class="cert-card">
-                <button type="button" class="cert-thumb cert-open" data-url="certificates/adobe-dreamweaver-cs6.pdf" data-preview="certificates/previews/adobe-dreamweaver-cs6.jpg" data-title="Adobe Dreamweaver CS6" aria-label="View certificate: Adobe Dreamweaver CS6">
-                    <img src="certificates/previews/adobe-dreamweaver-cs6-thumb.jpg" alt="Certificate preview: Adobe Dreamweaver CS6" loading="lazy">
+            <article class="cert-card tint-web" data-cat="web" data-search="adobe dreamweaver cs6 eacademy web november 2022" style="--i:8">
+                <a class="cert-thumb cert-open" href="certificates/adobe-dreamweaver-cs6.pdf" target="_blank" rel="noopener" data-title="Adobe Dreamweaver CS6" data-preview="certificates/previews/adobe-dreamweaver-cs6.jpg" data-provider="eAcademy" data-date="November 2022" data-size="345 KB" data-url="certificates/adobe-dreamweaver-cs6.pdf" aria-label="View certificate: Adobe Dreamweaver CS6">
+                    <img src="certificates/previews/adobe-dreamweaver-cs6-thumb.jpg" width="397" height="548" alt="Certificate preview: Adobe Dreamweaver CS6" loading="lazy" decoding="async">
                     <span class="cert-num">09</span>
                     <span class="cert-badge">PDF</span>
-                    <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
-                </button>
+                    <span class="cert-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                </a>
                 <div class="cert-body">
+                    <p class="cert-cat"><i class="bi bi-globe2" aria-hidden="true"></i> Web</p>
                     <h3>Adobe Dreamweaver CS6</h3>
                     <p class="cert-meta">
-                        <span>eAcademy</span>
-                        <span>November 2022</span>
-                        <span>345 KB</span>
+                        <span><i class="bi bi-building" aria-hidden="true"></i> eAcademy</span>
+                        <span><i class="bi bi-calendar3" aria-hidden="true"></i> November 2022</span>
+                        <span><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> 345 KB</span>
                     </p>
                     <div class="cert-actions">
-                        <button type="button" class="cert-view" data-url="certificates/adobe-dreamweaver-cs6.pdf" data-preview="certificates/previews/adobe-dreamweaver-cs6.jpg" data-title="Adobe Dreamweaver CS6">
-                            <i class="bi bi-eye"></i> View
-                        </button>
-                        <a class="cert-download" href="certificates/adobe-dreamweaver-cs6.pdf" download>
-                            <i class="bi bi-download"></i> Download
+                        <a class="cert-view cert-open" href="certificates/adobe-dreamweaver-cs6.pdf" target="_blank" rel="noopener" data-title="Adobe Dreamweaver CS6" data-preview="certificates/previews/adobe-dreamweaver-cs6.jpg" data-provider="eAcademy" data-date="November 2022" data-size="345 KB" data-url="certificates/adobe-dreamweaver-cs6.pdf">
+                            <i class="bi bi-eye" aria-hidden="true"></i> View
+                        </a>
+                        <a class="cert-download" href="certificates/adobe-dreamweaver-cs6.pdf" download aria-label="Download PDF: Adobe Dreamweaver CS6">
+                            <i class="bi bi-download" aria-hidden="true"></i> Download
                         </a>
                     </div>
                 </div>
             </article>
-            <article class="cert-card">
-                <button type="button" class="cert-thumb cert-open" data-url="certificates/earn-money-online.pdf" data-preview="certificates/previews/earn-money-online.jpg" data-title="Earn Money Online" aria-label="View certificate: Earn Money Online">
-                    <img src="certificates/previews/earn-money-online-thumb.jpg" alt="Certificate preview: Earn Money Online" loading="lazy">
+            <article class="cert-card tint-business" data-cat="business" data-search="earn money online eacademy business &amp; core november 2022" style="--i:9">
+                <a class="cert-thumb cert-open" href="certificates/earn-money-online.pdf" target="_blank" rel="noopener" data-title="Earn Money Online" data-preview="certificates/previews/earn-money-online.jpg" data-provider="eAcademy" data-date="November 2022" data-size="345 KB" data-url="certificates/earn-money-online.pdf" aria-label="View certificate: Earn Money Online">
+                    <img src="certificates/previews/earn-money-online-thumb.jpg" width="397" height="548" alt="Certificate preview: Earn Money Online" loading="lazy" decoding="async">
                     <span class="cert-num">10</span>
                     <span class="cert-badge">PDF</span>
-                    <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
-                </button>
+                    <span class="cert-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                </a>
                 <div class="cert-body">
+                    <p class="cert-cat"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> Business &amp; Core</p>
                     <h3>Earn Money Online</h3>
                     <p class="cert-meta">
-                        <span>eAcademy</span>
-                        <span>November 2022</span>
-                        <span>345 KB</span>
+                        <span><i class="bi bi-building" aria-hidden="true"></i> eAcademy</span>
+                        <span><i class="bi bi-calendar3" aria-hidden="true"></i> November 2022</span>
+                        <span><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> 345 KB</span>
                     </p>
                     <div class="cert-actions">
-                        <button type="button" class="cert-view" data-url="certificates/earn-money-online.pdf" data-preview="certificates/previews/earn-money-online.jpg" data-title="Earn Money Online">
-                            <i class="bi bi-eye"></i> View
-                        </button>
-                        <a class="cert-download" href="certificates/earn-money-online.pdf" download>
-                            <i class="bi bi-download"></i> Download
+                        <a class="cert-view cert-open" href="certificates/earn-money-online.pdf" target="_blank" rel="noopener" data-title="Earn Money Online" data-preview="certificates/previews/earn-money-online.jpg" data-provider="eAcademy" data-date="November 2022" data-size="345 KB" data-url="certificates/earn-money-online.pdf">
+                            <i class="bi bi-eye" aria-hidden="true"></i> View
+                        </a>
+                        <a class="cert-download" href="certificates/earn-money-online.pdf" download aria-label="Download PDF: Earn Money Online">
+                            <i class="bi bi-download" aria-hidden="true"></i> Download
                         </a>
                     </div>
                 </div>
             </article>
-            <article class="cert-card">
-                <button type="button" class="cert-thumb cert-open" data-url="certificates/ecommerce-management.pdf" data-preview="certificates/previews/ecommerce-management.jpg" data-title="eCommerce Management" aria-label="View certificate: eCommerce Management">
-                    <img src="certificates/previews/ecommerce-management-thumb.jpg" alt="Certificate preview: eCommerce Management" loading="lazy">
+            <article class="cert-card tint-business" data-cat="business" data-search="ecommerce management eacademy business &amp; core november 2022" style="--i:10">
+                <a class="cert-thumb cert-open" href="certificates/ecommerce-management.pdf" target="_blank" rel="noopener" data-title="eCommerce Management" data-preview="certificates/previews/ecommerce-management.jpg" data-provider="eAcademy" data-date="November 2022" data-size="344 KB" data-url="certificates/ecommerce-management.pdf" aria-label="View certificate: eCommerce Management">
+                    <img src="certificates/previews/ecommerce-management-thumb.jpg" width="397" height="548" alt="Certificate preview: eCommerce Management" loading="lazy" decoding="async">
                     <span class="cert-num">11</span>
                     <span class="cert-badge">PDF</span>
-                    <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
-                </button>
+                    <span class="cert-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                </a>
                 <div class="cert-body">
+                    <p class="cert-cat"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> Business &amp; Core</p>
                     <h3>eCommerce Management</h3>
                     <p class="cert-meta">
-                        <span>eAcademy</span>
-                        <span>November 2022</span>
-                        <span>344 KB</span>
+                        <span><i class="bi bi-building" aria-hidden="true"></i> eAcademy</span>
+                        <span><i class="bi bi-calendar3" aria-hidden="true"></i> November 2022</span>
+                        <span><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> 344 KB</span>
                     </p>
                     <div class="cert-actions">
-                        <button type="button" class="cert-view" data-url="certificates/ecommerce-management.pdf" data-preview="certificates/previews/ecommerce-management.jpg" data-title="eCommerce Management">
-                            <i class="bi bi-eye"></i> View
-                        </button>
-                        <a class="cert-download" href="certificates/ecommerce-management.pdf" download>
-                            <i class="bi bi-download"></i> Download
+                        <a class="cert-view cert-open" href="certificates/ecommerce-management.pdf" target="_blank" rel="noopener" data-title="eCommerce Management" data-preview="certificates/previews/ecommerce-management.jpg" data-provider="eAcademy" data-date="November 2022" data-size="344 KB" data-url="certificates/ecommerce-management.pdf">
+                            <i class="bi bi-eye" aria-hidden="true"></i> View
+                        </a>
+                        <a class="cert-download" href="certificates/ecommerce-management.pdf" download aria-label="Download PDF: eCommerce Management">
+                            <i class="bi bi-download" aria-hidden="true"></i> Download
                         </a>
                     </div>
                 </div>
             </article>
-            <article class="cert-card">
-                <button type="button" class="cert-thumb cert-open" data-url="certificates/joomla-for-beginners.pdf" data-preview="certificates/previews/joomla-for-beginners.jpg" data-title="Joomla for Beginners" aria-label="View certificate: Joomla for Beginners">
-                    <img src="certificates/previews/joomla-for-beginners-thumb.jpg" alt="Certificate preview: Joomla for Beginners" loading="lazy">
+            <article class="cert-card tint-web" data-cat="web" data-search="joomla for beginners eacademy web november 2022" style="--i:11">
+                <a class="cert-thumb cert-open" href="certificates/joomla-for-beginners.pdf" target="_blank" rel="noopener" data-title="Joomla for Beginners" data-preview="certificates/previews/joomla-for-beginners.jpg" data-provider="eAcademy" data-date="November 2022" data-size="345 KB" data-url="certificates/joomla-for-beginners.pdf" aria-label="View certificate: Joomla for Beginners">
+                    <img src="certificates/previews/joomla-for-beginners-thumb.jpg" width="397" height="548" alt="Certificate preview: Joomla for Beginners" loading="lazy" decoding="async">
                     <span class="cert-num">12</span>
                     <span class="cert-badge">PDF</span>
-                    <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
-                </button>
+                    <span class="cert-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                </a>
                 <div class="cert-body">
+                    <p class="cert-cat"><i class="bi bi-globe2" aria-hidden="true"></i> Web</p>
                     <h3>Joomla for Beginners</h3>
                     <p class="cert-meta">
-                        <span>eAcademy</span>
-                        <span>November 2022</span>
-                        <span>345 KB</span>
+                        <span><i class="bi bi-building" aria-hidden="true"></i> eAcademy</span>
+                        <span><i class="bi bi-calendar3" aria-hidden="true"></i> November 2022</span>
+                        <span><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> 345 KB</span>
                     </p>
                     <div class="cert-actions">
-                        <button type="button" class="cert-view" data-url="certificates/joomla-for-beginners.pdf" data-preview="certificates/previews/joomla-for-beginners.jpg" data-title="Joomla for Beginners">
-                            <i class="bi bi-eye"></i> View
-                        </button>
-                        <a class="cert-download" href="certificates/joomla-for-beginners.pdf" download>
-                            <i class="bi bi-download"></i> Download
+                        <a class="cert-view cert-open" href="certificates/joomla-for-beginners.pdf" target="_blank" rel="noopener" data-title="Joomla for Beginners" data-preview="certificates/previews/joomla-for-beginners.jpg" data-provider="eAcademy" data-date="November 2022" data-size="345 KB" data-url="certificates/joomla-for-beginners.pdf">
+                            <i class="bi bi-eye" aria-hidden="true"></i> View
+                        </a>
+                        <a class="cert-download" href="certificates/joomla-for-beginners.pdf" download aria-label="Download PDF: Joomla for Beginners">
+                            <i class="bi bi-download" aria-hidden="true"></i> Download
                         </a>
                     </div>
                 </div>
             </article>
-            <article class="cert-card">
-                <button type="button" class="cert-thumb cert-open" data-url="certificates/web-design-for-beginners.pdf" data-preview="certificates/previews/web-design-for-beginners.jpg" data-title="Web Design for Beginners" aria-label="View certificate: Web Design for Beginners">
-                    <img src="certificates/previews/web-design-for-beginners-thumb.jpg" alt="Certificate preview: Web Design for Beginners" loading="lazy">
+            <article class="cert-card tint-web" data-cat="web" data-search="web design for beginners eacademy web november 2022" style="--i:12">
+                <a class="cert-thumb cert-open" href="certificates/web-design-for-beginners.pdf" target="_blank" rel="noopener" data-title="Web Design for Beginners" data-preview="certificates/previews/web-design-for-beginners.jpg" data-provider="eAcademy" data-date="November 2022" data-size="345 KB" data-url="certificates/web-design-for-beginners.pdf" aria-label="View certificate: Web Design for Beginners">
+                    <img src="certificates/previews/web-design-for-beginners-thumb.jpg" width="397" height="548" alt="Certificate preview: Web Design for Beginners" loading="lazy" decoding="async">
                     <span class="cert-num">13</span>
                     <span class="cert-badge">PDF</span>
-                    <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
-                </button>
+                    <span class="cert-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                </a>
                 <div class="cert-body">
+                    <p class="cert-cat"><i class="bi bi-globe2" aria-hidden="true"></i> Web</p>
                     <h3>Web Design for Beginners</h3>
                     <p class="cert-meta">
-                        <span>eAcademy</span>
-                        <span>November 2022</span>
-                        <span>345 KB</span>
+                        <span><i class="bi bi-building" aria-hidden="true"></i> eAcademy</span>
+                        <span><i class="bi bi-calendar3" aria-hidden="true"></i> November 2022</span>
+                        <span><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> 345 KB</span>
                     </p>
                     <div class="cert-actions">
-                        <button type="button" class="cert-view" data-url="certificates/web-design-for-beginners.pdf" data-preview="certificates/previews/web-design-for-beginners.jpg" data-title="Web Design for Beginners">
-                            <i class="bi bi-eye"></i> View
-                        </button>
-                        <a class="cert-download" href="certificates/web-design-for-beginners.pdf" download>
-                            <i class="bi bi-download"></i> Download
+                        <a class="cert-view cert-open" href="certificates/web-design-for-beginners.pdf" target="_blank" rel="noopener" data-title="Web Design for Beginners" data-preview="certificates/previews/web-design-for-beginners.jpg" data-provider="eAcademy" data-date="November 2022" data-size="345 KB" data-url="certificates/web-design-for-beginners.pdf">
+                            <i class="bi bi-eye" aria-hidden="true"></i> View
+                        </a>
+                        <a class="cert-download" href="certificates/web-design-for-beginners.pdf" download aria-label="Download PDF: Web Design for Beginners">
+                            <i class="bi bi-download" aria-hidden="true"></i> Download
                         </a>
                     </div>
                 </div>
             </article>
-            <article class="cert-card">
-                <button type="button" class="cert-thumb cert-open" data-url="certificates/coreldraw-for-beginners.pdf" data-preview="certificates/previews/coreldraw-for-beginners.jpg" data-title="CorelDraw Graphic Suite for Beginners" aria-label="View certificate: CorelDraw Graphic Suite for Beginners">
-                    <img src="certificates/previews/coreldraw-for-beginners-thumb.jpg" alt="Certificate preview: CorelDraw Graphic Suite for Beginners" loading="lazy">
+            <article class="cert-card tint-design" data-cat="design" data-search="coreldraw graphic suite for beginners eacademy design november 2022" style="--i:13">
+                <a class="cert-thumb cert-open" href="certificates/coreldraw-for-beginners.pdf" target="_blank" rel="noopener" data-title="CorelDraw Graphic Suite for Beginners" data-preview="certificates/previews/coreldraw-for-beginners.jpg" data-provider="eAcademy" data-date="November 2022" data-size="347 KB" data-url="certificates/coreldraw-for-beginners.pdf" aria-label="View certificate: CorelDraw Graphic Suite for Beginners">
+                    <img src="certificates/previews/coreldraw-for-beginners-thumb.jpg" width="397" height="548" alt="Certificate preview: CorelDraw Graphic Suite for Beginners" loading="lazy" decoding="async">
                     <span class="cert-num">14</span>
                     <span class="cert-badge">PDF</span>
-                    <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
-                </button>
+                    <span class="cert-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                </a>
                 <div class="cert-body">
+                    <p class="cert-cat"><i class="bi bi-palette" aria-hidden="true"></i> Design</p>
                     <h3>CorelDraw Graphic Suite for Beginners</h3>
                     <p class="cert-meta">
-                        <span>eAcademy</span>
-                        <span>November 2022</span>
-                        <span>347 KB</span>
+                        <span><i class="bi bi-building" aria-hidden="true"></i> eAcademy</span>
+                        <span><i class="bi bi-calendar3" aria-hidden="true"></i> November 2022</span>
+                        <span><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> 347 KB</span>
                     </p>
                     <div class="cert-actions">
-                        <button type="button" class="cert-view" data-url="certificates/coreldraw-for-beginners.pdf" data-preview="certificates/previews/coreldraw-for-beginners.jpg" data-title="CorelDraw Graphic Suite for Beginners">
-                            <i class="bi bi-eye"></i> View
-                        </button>
-                        <a class="cert-download" href="certificates/coreldraw-for-beginners.pdf" download>
-                            <i class="bi bi-download"></i> Download
+                        <a class="cert-view cert-open" href="certificates/coreldraw-for-beginners.pdf" target="_blank" rel="noopener" data-title="CorelDraw Graphic Suite for Beginners" data-preview="certificates/previews/coreldraw-for-beginners.jpg" data-provider="eAcademy" data-date="November 2022" data-size="347 KB" data-url="certificates/coreldraw-for-beginners.pdf">
+                            <i class="bi bi-eye" aria-hidden="true"></i> View
+                        </a>
+                        <a class="cert-download" href="certificates/coreldraw-for-beginners.pdf" download aria-label="Download PDF: CorelDraw Graphic Suite for Beginners">
+                            <i class="bi bi-download" aria-hidden="true"></i> Download
                         </a>
                     </div>
                 </div>
             </article>
-            <article class="cert-card">
-                <button type="button" class="cert-thumb cert-open" data-url="certificates/cloud-computing-in-sinhala.pdf" data-preview="certificates/previews/cloud-computing-in-sinhala.jpg" data-title="Cloud Computing in Sinhala" aria-label="View certificate: Cloud Computing in Sinhala">
-                    <img src="certificates/previews/cloud-computing-in-sinhala-thumb.jpg" alt="Certificate preview: Cloud Computing in Sinhala" loading="lazy">
+            <article class="cert-card tint-networks" data-cat="networks" data-search="cloud computing in sinhala eacademy networks &amp; cloud november 2022" style="--i:14">
+                <a class="cert-thumb cert-open" href="certificates/cloud-computing-in-sinhala.pdf" target="_blank" rel="noopener" data-title="Cloud Computing in Sinhala" data-preview="certificates/previews/cloud-computing-in-sinhala.jpg" data-provider="eAcademy" data-date="November 2022" data-size="345 KB" data-url="certificates/cloud-computing-in-sinhala.pdf" aria-label="View certificate: Cloud Computing in Sinhala">
+                    <img src="certificates/previews/cloud-computing-in-sinhala-thumb.jpg" width="397" height="548" alt="Certificate preview: Cloud Computing in Sinhala" loading="lazy" decoding="async">
                     <span class="cert-num">15</span>
                     <span class="cert-badge">PDF</span>
-                    <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
-                </button>
+                    <span class="cert-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                </a>
                 <div class="cert-body">
+                    <p class="cert-cat"><i class="bi bi-broadcast" aria-hidden="true"></i> Networks &amp; Cloud</p>
                     <h3>Cloud Computing in Sinhala</h3>
                     <p class="cert-meta">
-                        <span>eAcademy</span>
-                        <span>November 2022</span>
-                        <span>345 KB</span>
+                        <span><i class="bi bi-building" aria-hidden="true"></i> eAcademy</span>
+                        <span><i class="bi bi-calendar3" aria-hidden="true"></i> November 2022</span>
+                        <span><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> 345 KB</span>
                     </p>
                     <div class="cert-actions">
-                        <button type="button" class="cert-view" data-url="certificates/cloud-computing-in-sinhala.pdf" data-preview="certificates/previews/cloud-computing-in-sinhala.jpg" data-title="Cloud Computing in Sinhala">
-                            <i class="bi bi-eye"></i> View
-                        </button>
-                        <a class="cert-download" href="certificates/cloud-computing-in-sinhala.pdf" download>
-                            <i class="bi bi-download"></i> Download
+                        <a class="cert-view cert-open" href="certificates/cloud-computing-in-sinhala.pdf" target="_blank" rel="noopener" data-title="Cloud Computing in Sinhala" data-preview="certificates/previews/cloud-computing-in-sinhala.jpg" data-provider="eAcademy" data-date="November 2022" data-size="345 KB" data-url="certificates/cloud-computing-in-sinhala.pdf">
+                            <i class="bi bi-eye" aria-hidden="true"></i> View
+                        </a>
+                        <a class="cert-download" href="certificates/cloud-computing-in-sinhala.pdf" download aria-label="Download PDF: Cloud Computing in Sinhala">
+                            <i class="bi bi-download" aria-hidden="true"></i> Download
                         </a>
                     </div>
                 </div>
             </article>
-            <article class="cert-card">
-                <button type="button" class="cert-thumb cert-open" data-url="certificates/fundamentals-of-5g-technology.pdf" data-preview="certificates/previews/fundamentals-of-5g-technology.jpg" data-title="Fundamentals of 5G Technology" aria-label="View certificate: Fundamentals of 5G Technology">
-                    <img src="certificates/previews/fundamentals-of-5g-technology-thumb.jpg" alt="Certificate preview: Fundamentals of 5G Technology" loading="lazy">
+            <article class="cert-card tint-networks" data-cat="networks" data-search="fundamentals of 5g technology eacademy networks &amp; cloud november 2022" style="--i:15">
+                <a class="cert-thumb cert-open" href="certificates/fundamentals-of-5g-technology.pdf" target="_blank" rel="noopener" data-title="Fundamentals of 5G Technology" data-preview="certificates/previews/fundamentals-of-5g-technology.jpg" data-provider="eAcademy" data-date="November 2022" data-size="347 KB" data-url="certificates/fundamentals-of-5g-technology.pdf" aria-label="View certificate: Fundamentals of 5G Technology">
+                    <img src="certificates/previews/fundamentals-of-5g-technology-thumb.jpg" width="397" height="548" alt="Certificate preview: Fundamentals of 5G Technology" loading="lazy" decoding="async">
                     <span class="cert-num">16</span>
                     <span class="cert-badge">PDF</span>
-                    <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
-                </button>
+                    <span class="cert-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
+                </a>
                 <div class="cert-body">
+                    <p class="cert-cat"><i class="bi bi-broadcast" aria-hidden="true"></i> Networks &amp; Cloud</p>
                     <h3>Fundamentals of 5G Technology</h3>
                     <p class="cert-meta">
-                        <span>eAcademy</span>
-                        <span>November 2022</span>
-                        <span>347 KB</span>
+                        <span><i class="bi bi-building" aria-hidden="true"></i> eAcademy</span>
+                        <span><i class="bi bi-calendar3" aria-hidden="true"></i> November 2022</span>
+                        <span><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> 347 KB</span>
                     </p>
                     <div class="cert-actions">
-                        <button type="button" class="cert-view" data-url="certificates/fundamentals-of-5g-technology.pdf" data-preview="certificates/previews/fundamentals-of-5g-technology.jpg" data-title="Fundamentals of 5G Technology">
-                            <i class="bi bi-eye"></i> View
-                        </button>
-                        <a class="cert-download" href="certificates/fundamentals-of-5g-technology.pdf" download>
-                            <i class="bi bi-download"></i> Download
+                        <a class="cert-view cert-open" href="certificates/fundamentals-of-5g-technology.pdf" target="_blank" rel="noopener" data-title="Fundamentals of 5G Technology" data-preview="certificates/previews/fundamentals-of-5g-technology.jpg" data-provider="eAcademy" data-date="November 2022" data-size="347 KB" data-url="certificates/fundamentals-of-5g-technology.pdf">
+                            <i class="bi bi-eye" aria-hidden="true"></i> View
+                        </a>
+                        <a class="cert-download" href="certificates/fundamentals-of-5g-technology.pdf" download aria-label="Download PDF: Fundamentals of 5G Technology">
+                            <i class="bi bi-download" aria-hidden="true"></i> Download
                         </a>
                     </div>
                 </div>
             </article>
         </div>
-    </section>
 
-    <!-- Certificate viewer pop-up -->
-    <div class="modal fade" id="certModal" tabindex="-1" aria-labelledby="certModalTitle" aria-hidden="true">
-        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
-            <div class="modal-content project-modal cert-modal">
-                <div class="modal-header">
-                    <div>
-                        <span class="project-modal-meta">CERTIFICATE</span>
-                        <h2 class="modal-title" id="certModalTitle"></h2>
-                    </div>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="cert-empty" id="certEmpty" hidden>
+            <i class="bi bi-emoji-frown" aria-hidden="true"></i>
+            <h3>No certificates match</h3>
+            <p>Try another topic or a different search word.</p>
+            <button type="button" id="certReset">Clear filters</button>
+        </div>
+    </section>
+</main>
+
+<!-- Certificate viewer pop-up.
+     FIX: this lives directly under <body>, outside <main>. Inside <main> (z-index:20) the
+     Bootstrap backdrop was painting ON TOP of the dialog, so nothing in it could be clicked. -->
+<div class="modal fade" id="certModal" tabindex="-1" aria-labelledby="certModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content project-modal cert-modal">
+            <div class="modal-header">
+                <div>
+                    <span class="project-modal-meta" id="certModalMeta">CERTIFICATE</span>
+                    <h2 class="modal-title" id="certModalTitle"></h2>
+                    <p class="cert-modal-sub" id="certModalSub"></p>
                 </div>
-                <div class="modal-body">
-                    <div class="cert-preview"><img id="certImg" src="" alt=""></div>
-                    <p class="cert-fallback">This is a preview of the certificate. Use <strong>Open PDF</strong> for the original file, or <strong>Download</strong> to keep a copy.</p>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="cert-preview is-loading" id="certPreview">
+                    <img id="certImg" alt="">
+                    <p class="cert-error">The preview could not be loaded. Use <strong>Open PDF</strong> to see the original file.</p>
                 </div>
-                <div class="modal-footer">
-                    <a class="underlined-link" id="certOpen" href="#" target="_blank" rel="noopener">Open PDF <i class="bi bi-arrow-up-right"></i></a>
-                    <a class="underlined-link" id="certDownload" href="#" download>Download PDF <i class="bi bi-download"></i></a>
+            </div>
+            <div class="modal-footer">
+                <div class="cert-nav">
+                    <button type="button" id="certPrev" aria-label="Previous certificate"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+                    <button type="button" id="certNext" aria-label="Next certificate"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
                 </div>
+                <a class="underlined-link" id="certOpen" href="#" target="_blank" rel="noopener">Open PDF <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                <a class="underlined-link" id="certDownload" href="#" download>Download PDF <i class="bi bi-download" aria-hidden="true"></i></a>
             </div>
         </div>
     </div>
+</div>
 
-    <!-- ================= FOOTER ================= -->
-    <footer class="footer site-footer">
-        <div class="footer-grid">
-            <div class="footer-col footer-about">
-                <a class="brand footer-brand" href="index.html#home">P.M.S.V. INDUWRA</a>
-                <p>Bold digital experiences, thoughtful interfaces and visual stories. Made with curiosity and care.</p>
-            </div>
-
-            <nav class="footer-col" aria-label="Footer navigation">
-                <h4>Explore</h4>
-                <ul>
-                    <li><a href="index.html#home">Home</a></li>
-                    <li><a href="index.html#about">About Me</a></li>
-                    <li><a href="work.html">Selected Work</a></li>
-                    <li><a href="certificate.html">Certificate</a></li>
-                    <li><a href="articles.html">Articles</a></li>
-                </ul>
-            </nav>
-
-            <div class="footer-col">
-                <h4>Get in touch</h4>
-                <ul>
-                    <li><a href="index.html#contact">Contact</a></li>
-                    <li><a href="index.html#appointment">Book an Appointment</a></li>
-                    <li><span class="footer-location"><i class="bi bi-geo-alt"></i> Sri Lanka</span></li>
-                </ul>
-            </div>
+<!-- ================= FOOTER (moved out of <main>) ================= -->
+<footer class="footer site-footer">
+    <div class="footer-grid">
+        <div class="footer-col footer-about">
+            <a class="brand footer-brand" href="index.html#home">P.M.S.V. INDUWRA</a>
+            <p>Bold digital experiences, thoughtful interfaces and visual stories. Made with curiosity and care.</p>
         </div>
 
-        <div class="footer-bottom">
-            <span class="copyright">© <span id="year"></span> INDUWRA. All rights reserved.</span>
-            <a href="#home" class="back-top">BACK TO TOP <i class="bi bi-arrow-up"></i></a>
+        <nav class="footer-col" aria-label="Footer navigation">
+            <h4>Explore</h4>
+            <ul>
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About Me</a></li>
+                <li><a href="work.html">Selected Work</a></li>
+                <li><a href="certificate.html">Certificate</a></li>
+                <li><a href="articles.html">Articles</a></li>
+            </ul>
+        </nav>
+
+        <div class="footer-col">
+            <h4>Get in touch</h4>
+            <ul>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="index.html#appointment">Book an Appointment</a></li>
+                <li><span class="footer-location"><i class="bi bi-geo-alt"></i> Sri Lanka</span></li>
+            </ul>
         </div>
-    </footer>
-</main>
+    </div>
+
+    <div class="footer-bottom">
+        <span class="copyright">© <span id="year"></span> INDUWRA. All rights reserved.</span>
+        <a href="#home" class="back-top">BACK TO TOP <i class="bi bi-arrow-up"></i></a>
+    </div>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="main.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+  const grid = document.getElementById('certGrid');
+  const cards = [...grid.querySelectorAll('.cert-card')];
+  const pills = [...document.querySelectorAll('[data-filter]')];
+  const search = document.getElementById('certSearch');
+  const countEl = document.getElementById('certCount');
+  const emptyEl = document.getElementById('certEmpty');
+  const total = cards.length;
+  let cat = 'all';
+
+  /* ---------- Filter + search ---------- */
+  function apply() {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach((card) => {
+      const ok = (cat === 'all' || card.dataset.cat === cat) && (!q || card.dataset.search.includes(q));
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    pills.forEach((p) => {
+      const on = p.dataset.filter === cat;
+      p.classList.toggle('active', on);
+      p.setAttribute('aria-pressed', String(on));
+    });
+    countEl.textContent = shown === total ? total + ' certificates' : 'Showing ' + shown + ' of ' + total + ' certificates';
+    emptyEl.hidden = shown !== 0;
+    grid.hidden = shown === 0;
+  }
+  pills.forEach((p) => p.addEventListener('click', () => { cat = p.dataset.filter; apply(); }));
+  search.addEventListener('input', apply);
+  document.getElementById('certReset').addEventListener('click', () => { cat = 'all'; search.value = ''; apply(); search.focus(); });
+
+  /* ---------- Viewer pop-up ---------- */
   const modalEl = document.getElementById('certModal');
   const modal = new bootstrap.Modal(modalEl);
   const img = document.getElementById('certImg');
-  document.querySelectorAll('.cert-view, .cert-open').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const d = btn.dataset;
-      document.getElementById('certModalTitle').textContent = d.title;
-      document.getElementById('certOpen').href = d.url;
-      document.getElementById('certDownload').href = d.url;
-      img.src = d.preview;
-      img.alt = 'Certificate: ' + d.title;
-      modal.show();
-    });
+  const stage = document.getElementById('certPreview');
+  const prevBtn = document.getElementById('certPrev');
+  const nextBtn = document.getElementById('certNext');
+  let list = [];   // the certificates currently visible, in order
+  let idx = 0;
+
+  const tintVars = ['--tint', '--tint-2'];
+  function show(i) {
+    idx = i;
+    const card = list[i];
+    const d = card.querySelector('.cert-open').dataset;
+    document.getElementById('certModalMeta').textContent = 'CERTIFICATE · ' + String(i + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
+    document.getElementById('certModalTitle').textContent = d.title;
+    document.getElementById('certModalSub').textContent = d.provider + ' · ' + d.date + ' · PDF ' + d.size;
+    document.getElementById('certOpen').href = d.url;
+    document.getElementById('certDownload').href = d.url;
+    const cs = getComputedStyle(card);
+    tintVars.forEach((v) => stage.style.setProperty(v, cs.getPropertyValue(v)));
+    stage.classList.remove('is-error');
+    stage.classList.add('is-loading');
+    img.alt = 'Certificate: ' + d.title;
+    img.src = d.preview;
+    prevBtn.disabled = i === 0;
+    nextBtn.disabled = i === list.length - 1;
+    [i - 1, i + 1].forEach((n) => { if (list[n]) new Image().src = list[n].querySelector('.cert-open').dataset.preview; });
+  }
+  img.addEventListener('load', () => stage.classList.remove('is-loading'));
+  img.addEventListener('error', () => { if (img.getAttribute('src')) { stage.classList.remove('is-loading'); stage.classList.add('is-error'); } });
+
+  grid.addEventListener('click', (ev) => {
+    const link = ev.target.closest('.cert-open');
+    if (!link || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;  // let new-tab clicks through
+    ev.preventDefault();
+    list = cards.filter((c) => !c.hidden);
+    show(list.indexOf(link.closest('.cert-card')));
+    modal.show();
   });
-  modalEl.addEventListener('hidden.bs.modal', () => { img.removeAttribute('src'); });
+  prevBtn.addEventListener('click', () => { if (idx > 0) show(idx - 1); });
+  nextBtn.addEventListener('click', () => { if (idx < list.length - 1) show(idx + 1); });
+  modalEl.addEventListener('keydown', (ev) => {
+    if (ev.key === 'ArrowLeft' && idx > 0) show(idx - 1);
+    if (ev.key === 'ArrowRight' && idx < list.length - 1) show(idx + 1);
+  });
+  modalEl.addEventListener('hidden.bs.modal', () => { img.removeAttribute('src'); img.alt = ''; stage.classList.add('is-loading'); });
 });
 </script>
 </body>
