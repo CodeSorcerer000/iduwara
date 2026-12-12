@@ -1,0 +1,94 @@
+/* work.html — Selected Work page (no Bootstrap JS/CSS needed) */
+.work-body { background: var(--orange); }
+
+/* ---------- toolbar ---------- */
+.wk-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-bottom: 32px; }
+.wk-filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.wk-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
+  border: 1px solid #102b3520; border-radius: 40px; background: #fff; color: var(--ink);
+  font: 600 13px var(--font-body); cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s, transform .2s;
+}
+.wk-pill i { color: var(--orange); }
+.wk-pill b { min-width: 20px; padding: 1px 7px; border-radius: 20px; background: #102b3510; font-size: 11px; text-align: center; }
+.wk-pill:hover { border-color: var(--orange); transform: translateY(-1px); }
+.wk-pill.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.wk-pill.is-active i { color: #ff9a5d; }
+.wk-pill.is-active b { background: #ffffff26; }
+.wk-pill:focus-visible, .wk-card:focus-visible, .wk-close:focus-visible, .wk-link:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.wk-status { margin: 0; color: #66777c; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+
+/* ---------- grid + cards ---------- */
+.wk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.wk-card {
+  display: flex; flex-direction: column; width: 100%; min-width: 0; margin: 0; padding: 20px;
+  border: 0; border-radius: 10px; font: inherit; text-align: left; overflow: hidden; cursor: pointer;
+  animation: wkIn .5s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 60ms);
+  transition: transform .25s, box-shadow .25s;
+}
+.wk-card:hover, .wk-card:focus-visible { transform: translateY(-5px); box-shadow: 0 20px 44px rgba(16, 43, 53, .16); }
+.wk-card[hidden] { display: none; }
+@keyframes wkIn { from { opacity: 0; transform: translateY(16px); } }
+.wk-card-top { display: flex; justify-content: space-between; align-items: center; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.wk-card-top i { font-size: 17px; transition: transform .25s; }
+.wk-card:hover .wk-card-top i { transform: translate(3px, -3px); }
+.wk-card .work-graphic { flex: none; width: 100%; }
+.wk-card-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
+.wk-card-bottom h3 { margin: 0; font: 600 17px var(--font-display); }
+.wk-card-bottom span { font-size: 9px; opacity: .7; }
+.wk-card-summary { margin: 14px 0 0; font-size: 12px; line-height: 1.6; opacity: .8; }
+.wk-read { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #ff9a5d; }
+.work-card-peach .wk-read, .work-card-cream .wk-read { color: var(--orange); }
+.wk-card .work-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: 6px; }
+
+/* ---------- empty state + CTA ---------- */
+.wk-empty { padding: 60px 20px; text-align: center; color: #596b70; }
+.wk-empty i { font-size: 36px; color: var(--orange); }
+.wk-empty h3 { margin: 12px 0 4px; color: var(--ink); font: 600 22px var(--font-display); }
+.wk-link { padding: 0; border: 0; border-bottom: 1px solid var(--orange); background: none; color: var(--ink); font: 700 13px var(--font-body); cursor: pointer; }
+
+/* ---------- dialog ---------- */
+.wk-dialog {
+  width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 0; border-radius: 14px;
+  background: #fff; color: var(--ink); font-family: var(--font-body); overflow: auto; cursor: auto;
+  box-shadow: 0 30px 80px rgba(16, 43, 53, .4);
+}
+.wk-dialog[open] { animation: wkPop .28s cubic-bezier(.2, .8, .2, 1); }
+.wk-dialog::backdrop { background: rgba(16, 43, 53, .6); backdrop-filter: blur(3px); cursor: pointer; animation: wkFade .25s; }
+@keyframes wkPop { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+@keyframes wkFade { from { opacity: 0; } }
+.wk-dialog-inner { position: relative; padding: 30px 30px 28px; }
+.wk-close { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 50%; background: #102b3510; color: var(--ink); font-size: 14px; cursor: pointer; transition: background .2s, color .2s; }
+.wk-close:hover { background: var(--orange); color: #fff; }
+.wk-meta { margin: 0 0 8px; color: var(--orange); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.wk-dialog h2 { margin: 0 44px 14px 0; font: 600 28px/1.1 var(--font-display); letter-spacing: -.04em; }
+.wk-details { margin: 0 0 18px; color: #596b70; font-size: 14px; line-height: 1.8; }
+.wk-facts { display: grid; gap: 10px; margin: 0 0 18px; padding: 14px 0; border-block: 1px solid #102b3512; font-size: 13px; }
+.wk-facts:empty { display: none; }
+.wk-facts div { display: flex; gap: 12px; }
+.wk-facts dt { flex: none; width: 54px; color: #8a9a9e; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; line-height: 1.9; }
+.wk-facts dd { margin: 0; }
+.wk-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.wk-tags:empty { display: none; }
+.wk-tags span { padding: 4px 11px; border-radius: 20px; background: #f25c0514; color: var(--orange); font-size: 11px; font-weight: 700; }
+.wk-open { display: inline-block; margin-top: 22px; }
+body.wk-lock { overflow: hidden; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px) { .wk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+@media (max-width: 640px) {
+  .wk-grid { grid-template-columns: 1fr; }
+  .wk-filters { flex-wrap: nowrap; margin: 0 -6vw; padding: 2px 6vw 8px; overflow-x: auto; scrollbar-width: none; width: calc(100% + 12vw); }
+  .wk-pill { flex: none; }
+  .wk-dialog-inner { padding: 24px 20px; }
+  .wk-dialog h2 { font-size: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wk-card, .wk-dialog[open], .wk-dialog::backdrop { animation: none; }
+  .wk-card, .wk-card-top i, .wk-pill { transition: none; }
+}
+
+/* keep the text above the decorative shapes */
+.wk-card .graphic-shapes .shape-circle, .wk-card .graphic-shapes .shape-square, .wk-card .graphic-shapes .shape-ring { z-index: 0; }
+.wk-card .graphic-shapes b { position: relative; z-index: 3; }

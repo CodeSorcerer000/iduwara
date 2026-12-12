@@ -3,21 +3,19 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ff6b0b">
-    <meta name="description" content="Portfolio of P.M.S.V. INDUWRA — creative digital work, projects, and contact details.">
+    <meta name="theme-color" content="#f25c05">
+    <meta name="description" content="Selected work by P.M.S.V. INDUWRA: digital experiences, visual experiments and projects in progress.">
     <title>Selected Work — P.M.S.V. INDUWRA</title>
 
-    <!-- Bootstrap + Bootstrap Icons (Tailwind CDN removed: unused, and it clashed with Bootstrap) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="project-article.css">
+    <link rel="stylesheet" href="work.css">
 </head>
-<body>
+<body class="work-body">
+
 <section class="hero-section articles-hero" id="home">
     <nav class="topbar" aria-label="Main navigation">
         <a class="brand" href="index.html">P.M.S.V. INDUWRA</a>
@@ -38,37 +36,39 @@
     <div class="articles-hero-copy">
         <p class="eyebrow"><span class="eyebrow-dot"></span> SELECTED WORK</p>
         <h1>A few things<br><em>I've explored.</em></h1>
-        <p>A look at the digital, visual and learning projects I've been working on. Tap a card to see more — projects with an article open as a full write-up.</p>
+        <p>Digital, visual and learning projects I've been working on. Pick a card to see more. Projects with an article open as a full write-up.</p>
     </div>
 </section>
 
 <main class="site-content">
-    <section class="work-section work-page" id="projects">
-        <div class="section-kicker">02 / SELECTED WORK</div>
+    <section class="work-section work-page" id="projects" aria-labelledby="workHeading">
+        <div class="section-kicker" id="workHeading">02 / SELECTED WORK</div>
 
-        <div class="topic-pills work-filters" role="navigation" aria-label="Project categories">
-                <a class="topic-pill active" href="#projects" data-filter="all"><i class="bi bi-grid"></i> All work</a>
-                <a class="topic-pill" href="#projects" data-filter="digital"><i class="bi bi-window"></i> Digital</a>
-                <a class="topic-pill" href="#projects" data-filter="visual"><i class="bi bi-palette"></i> Visual</a>
-                <a class="topic-pill" href="#projects" data-filter="ideas"><i class="bi bi-lightbulb"></i> In progress</a>
+        <div class="wk-toolbar">
+            <div class="wk-filters" role="group" aria-label="Filter projects by category">
+                <button type="button" class="wk-pill is-active" data-filter="all" aria-pressed="true"><i class="bi bi-grid" aria-hidden="true"></i> All work <b data-count="all"></b></button>
+                <button type="button" class="wk-pill" data-filter="digital" aria-pressed="false"><i class="bi bi-window" aria-hidden="true"></i> Digital <b data-count="digital"></b></button>
+                <button type="button" class="wk-pill" data-filter="visual" aria-pressed="false"><i class="bi bi-palette" aria-hidden="true"></i> Visual <b data-count="visual"></b></button>
+                <button type="button" class="wk-pill" data-filter="ideas" aria-pressed="false"><i class="bi bi-lightbulb" aria-hidden="true"></i> In progress <b data-count="ideas"></b></button>
+            </div>
+            <p class="wk-status" id="wkStatus" role="status" aria-live="polite"></p>
         </div>
 
-        <div class="articles-empty" id="workEmpty" hidden>
-            <i class="bi bi-folder2-open"></i>
+        <div class="wk-grid" id="wkGrid"></div>
+
+        <div class="wk-empty" id="wkEmpty" hidden>
+            <i class="bi bi-folder2-open" aria-hidden="true"></i>
             <h3>Nothing here yet</h3>
             <p>No projects in this category.</p>
-            <a class="underlined-link" href="work.html">Show all work <i class="bi bi-arrow-up-right"></i></a>
+            <button type="button" class="wk-link" id="wkReset">Show all work <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
         </div>
-
-        <div class="work-grid" id="workGrid"></div>
 
         <div class="work-cta">
             <p>Have a project in mind?</p>
-            <a class="underlined-link" href="index.html#contact">Let's build something great together <i class="bi bi-arrow-up-right"></i></a>
+            <a class="underlined-link" href="index.html#contact">Let's build something great together <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
         </div>
     </section>
 
-    <!-- ================= FOOTER ================= -->
     <footer class="footer site-footer">
         <div class="footer-grid">
             <div class="footer-col footer-about">
@@ -104,99 +104,21 @@
     </footer>
 </main>
 
-<!-- Project details pop-up -->
-<div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content project-modal">
-            <div class="modal-header">
-                <div>
-                    <span class="project-modal-meta" id="projectModalMeta"></span>
-                    <h2 class="modal-title" id="projectModalTitle"></h2>
-                </div>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <p id="projectModalDetails"></p>
-                <div class="article-tags" id="projectModalTags"></div>
-            </div>
-            <div class="modal-footer">
-                <a class="underlined-link" id="projectModalLink" href="#" hidden>Open project <i class="bi bi-arrow-up-right"></i></a>
-            </div>
-        </div>
+<!-- Project details: native <dialog> renders in the browser's top layer, so nothing can cover it -->
+<dialog class="wk-dialog" id="wkDialog" aria-labelledby="wkTitle">
+    <div class="wk-dialog-inner">
+        <button type="button" class="wk-close" id="wkClose" aria-label="Close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        <p class="wk-meta" id="wkMeta"></p>
+        <h2 id="wkTitle"></h2>
+        <p class="wk-details" id="wkDetails"></p>
+        <dl class="wk-facts" id="wkFacts"></dl>
+        <div class="wk-tags" id="wkTags"></div>
+        <a class="underlined-link wk-open" id="wkOpen" href="#" hidden>Open project <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
     </div>
-</div>
+</dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="main.js"></script>
 <script src="projects.js"></script>
-<script src="projects-ui.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const U = window.ProjectsUI;
-  const grid = document.getElementById('workGrid');
-  const pills = document.querySelectorAll('.work-filters .topic-pill');
-  const empty = document.getElementById('workEmpty');
-
-  /* build the cards from projects.js */
-  grid.innerHTML = (window.PROJECTS || []).map((p, i) => U.cardHTML(p, i + 1, 'work')).join('');
-  const cards = grid.querySelectorAll('.work-card');
-
-  /* category filter (works with ?category=digital too) */
-  function applyFilter(cat) {
-    let n = 0;
-    cards.forEach((c) => {
-      const show = cat === 'all' || c.dataset.cat === cat;
-      c.hidden = !show;
-      if (show) { n++; c.querySelector('.work-num').textContent = String(n).padStart(2, '0'); }
-    });
-    pills.forEach((p) => p.classList.toggle('active', p.dataset.filter === cat));
-    empty.hidden = n > 0;
-  }
-  pills.forEach((p) => p.addEventListener('click', (e) => {
-    e.preventDefault();
-    applyFilter(p.dataset.filter);
-    history.replaceState(null, '', p.dataset.filter === 'all' ? 'work.html' : '?category=' + p.dataset.filter);
-  }));
-  const params = new URLSearchParams(location.search);
-  const initial = params.get('category') || 'all';
-  applyFilter(['all', 'digital', 'visual', 'ideas'].includes(initial) ? initial : 'all');
-
-  /* project pop-up (for projects without an article) */
-  const modalEl = document.getElementById('projectModal');
-  function fillModal(p) {
-    document.getElementById('projectModalTitle').textContent = p.title;
-    document.getElementById('projectModalMeta').textContent = [U.catLabel(p), p.year].filter(Boolean).join(' · ');
-    document.getElementById('projectModalDetails').textContent = p.details || p.summary || '';
-    const tags = document.getElementById('projectModalTags');
-    tags.innerHTML = '';
-    (p.tags || []).forEach((t) => {
-      const s = document.createElement('span');
-      s.textContent = '#' + String(t).trim();
-      tags.appendChild(s);
-    });
-    const link = document.getElementById('projectModalLink');
-    const ok = p.link && /^(https?:\/\/|[\w\-./]+\.html)/i.test(p.link);
-    link.hidden = !ok;
-    if (ok) link.href = p.link;
-  }
-  modalEl.addEventListener('show.bs.modal', (ev) => {
-    const p = U.findProject(ev.relatedTarget?.dataset.slug);
-    if (p) fillModal(p);
-  });
-  grid.querySelectorAll('article.work-card-link').forEach((c) => {
-    c.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); }
-    });
-  });
-
-  /* ?open=slug (links from the home page) opens that project's pop-up */
-  const open = U.findProject(params.get('open'));
-  if (open) {
-    if (U.hasArticle(open)) { location.replace(U.projectUrl(open)); return; }
-    const card = grid.querySelector('[data-slug="' + CSS.escape(open.slug) + '"]');
-    if (card) { applyFilter('all'); fillModal(open); bootstrap.Modal.getOrCreateInstance(modalEl).show(card); }
-  }
-});
-</script>
+<script src="work.js"></script>
 </body>
 </html>
