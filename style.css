@@ -846,3 +846,34 @@ img { max-width: 100%; display: block; }
   .cert-card, .cert-track, .cert-seal::before, .cert-preview.is-loading::before { animation: none !important; }
   .cert-card, .cert-thumb img, .cert-fan img { transition: none !important; }
 }
+
+/* ================= WORK PAGE FIXES: pop-up, cursor, cards ================= */
+/* Pop-up must sit above Bootstrap's backdrop and always show a normal cursor */
+.modal { z-index: 1060; cursor: auto; }
+.modal-backdrop { z-index: 1050; cursor: pointer; }
+.modal-backdrop.show { opacity: .55; }
+.project-modal { background: #fff; box-shadow: 0 30px 80px rgba(16, 43, 53, .35); cursor: auto; }
+.project-modal .btn-close { cursor: pointer; }
+.project-modal .article-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.project-modal .article-tags span { padding: 4px 11px; border-radius: 20px; background: #f25c0514; color: var(--orange); font-size: 11px; font-weight: 700; }
+body.modal-open { padding-right: 0 !important; }
+
+/* Cards: clear cursor + keyboard feedback, entrance animation, smooth filtering */
+.work-card-link, .work-card[role="button"] { cursor: pointer; }
+.work-card[hidden] { display: none !important; }
+.work-card { animation: workIn .5s cubic-bezier(.2, .7, .2, 1) backwards; }
+.work-grid .work-card:nth-child(2) { animation-delay: .06s; }
+.work-grid .work-card:nth-child(3) { animation-delay: .12s; }
+.work-grid .work-card:nth-child(n+4) { animation-delay: .18s; }
+@keyframes workIn { from { opacity: 0; transform: translateY(16px); } }
+.work-read { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; color: #ff9a5d; font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+.work-card-peach .work-read, .work-card-cream .work-read { color: var(--orange); }
+.work-card-link:hover .work-card-top i { transform: translate(3px, -3px); }
+.work-card-top i { transition: transform .25s; }
+.work-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: 6px; }
+.work-filters .topic-pill { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  .work-card, .work-card-link, .work-card-top i { animation: none; transition: none; }
+}
+.project-modal .modal-footer:has(#projectModalLink[hidden]) { display: none; }
+.project-modal .modal-body { padding-bottom: 28px; }
