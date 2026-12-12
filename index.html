@@ -16,6 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="project-article.css">
     <script>
       tailwind.config = { theme: { extend: { colors: { ember: '#ff6b0b', ink: '#102b35' } } } };
     </script>
@@ -129,9 +130,9 @@
                 <div class="section-kicker">02 / SELECTED WORK</div>
                 <h2>A few things<br><span>I've explored.</span></h2>
             </div>
-            <p>A small preview of the creative space. Replace these sample cards with your real projects as you build your portfolio.</p>
+            <p>A small preview of the creative space. Open a project to read the full story behind it.</p>
         </div>
-        <div class="work-grid">
+        <div class="work-grid" id="homeWorkGrid">
             <article class="work-card work-card-dark">
                 <div class="work-card-top"><span>01 — DIGITAL</span><i class="bi bi-arrow-up-right"></i></div>
                 <div class="work-graphic graphic-window">
@@ -360,5 +361,18 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="main.js"></script>
+<script src="projects.js"></script>
+<script src="projects-ui.js"></script>
+<script>
+/* Home "Selected Work" preview: first 3 projects from projects.js.
+   The static cards above stay as a fallback if this script cannot run. */
+document.addEventListener('DOMContentLoaded', () => {
+  const grid = document.getElementById('homeWorkGrid');
+  if (!grid || !window.PROJECTS || !window.ProjectsUI) return;
+  const ui = window.ProjectsUI;
+  const ordered = window.PROJECTS.filter(ui.hasArticle).concat(window.PROJECTS.filter((p) => !ui.hasArticle(p)));  // articles first
+  grid.innerHTML = ordered.slice(0, 3).map((p, i) => ui.cardHTML(p, i + 1, 'home')).join('');
+});
+</script>
 </body>
 </html>

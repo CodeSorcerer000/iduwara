@@ -16,6 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="project-article.css">
     <script>
       tailwind.config = { theme: { extend: { colors: { ember: '#ff6b0b', ink: '#102b35' } } } };
     </script>
@@ -41,7 +42,7 @@
     <div class="articles-hero-copy">
         <p class="eyebrow"><span class="eyebrow-dot"></span> SELECTED WORK</p>
         <h1>A few things<br><em>I've explored.</em></h1>
-        <p>A look at the digital, visual and learning projects I've been working on. Tap any card to see more.</p>
+        <p>A look at the digital, visual and learning projects I've been working on. Tap a card to see more — projects with an article open as a full write-up.</p>
     </div>
 </section>
 
@@ -63,76 +64,7 @@
             <a class="underlined-link" href="work.html">Show all work <i class="bi bi-arrow-up-right"></i></a>
         </div>
 
-        <div class="work-grid" id="workGrid">
-            <article class="work-card work-card-dark work-card-link" tabindex="0" role="button"
-                     data-bs-toggle="modal" data-bs-target="#projectModal"
-                     data-cat="digital"
-                     data-title="Digital experiences"
-                     data-category="Digital"
-                     data-year="2026"
-                     data-details="A collection of interface concepts exploring how technology can feel simple. Replace this text with the real story: the problem, your role, the tools you used and the result."
-                     data-tags="UI,Concept,Web"
-                     data-link="">
-                <div class="work-card-top">
-                    <span class="work-num">01</span><span> — DIGITAL</span>
-                    <i class="bi bi-arrow-up-right"></i>
-                </div>
-                <div class="work-graphic graphic-window"><div class="window-bar"><b></b><b></b><b></b></div><div class="window-content"><span>MAKE IT</span><strong>MATTER.</strong><i></i></div></div>
-                <div class="work-card-bottom"><h3>Digital experiences</h3><span>2026</span></div>
-                <p class="work-card-summary">Concept and interface work focused on clear, effortless interaction.</p>
-            </article>
-            <article class="work-card work-card-peach work-card-link" tabindex="0" role="button"
-                     data-bs-toggle="modal" data-bs-target="#projectModal"
-                     data-cat="visual"
-                     data-title="Visual experiments"
-                     data-category="Visual"
-                     data-year="2026"
-                     data-details="Playful visual studies using bold shapes and typography. Replace this text with details about the idea, the process and where it was used."
-                     data-tags="Art direction,Graphics"
-                     data-link="">
-                <div class="work-card-top">
-                    <span class="work-num">02</span><span> — VISUAL</span>
-                    <i class="bi bi-arrow-up-right"></i>
-                </div>
-                <div class="work-graphic graphic-shapes"><span class="shape-circle"></span><span class="shape-square"></span><span class="shape-ring"></span><b>PLAY<br>WITH<br>IDEAS</b></div>
-                <div class="work-card-bottom"><h3>Visual experiments</h3><span>2026</span></div>
-                <p class="work-card-summary">Shape, colour and type experiments in art direction.</p>
-            </article>
-            <article class="work-card work-card-cream work-card-link" tabindex="0" role="button"
-                     data-bs-toggle="modal" data-bs-target="#projectModal"
-                     data-cat="ideas"
-                     data-title="Ideas in progress"
-                     data-category="In progress"
-                     data-year="2026"
-                     data-details="Work that is still evolving: research, prototypes and learning notes. Replace this text as the project grows."
-                     data-tags="Research,Learning"
-                     data-link="">
-                <div class="work-card-top">
-                    <span class="work-num">03</span><span> — IN PROGRESS</span>
-                    <i class="bi bi-arrow-up-right"></i>
-                </div>
-                <div class="work-graphic graphic-type"><span>LESS,</span><strong>BETTER.</strong><i class="bi bi-plus-lg"></i></div>
-                <div class="work-card-bottom"><h3>Ideas in progress</h3><span>2026</span></div>
-                <p class="work-card-summary">Research and learning projects that are still taking shape.</p>
-            </article>
-            <article class="work-card work-card-dark work-card-link" tabindex="0" role="button"
-                     data-bs-toggle="modal" data-bs-target="#projectModal"
-                     data-cat="digital"
-                     data-title="Portfolio website"
-                     data-category="Digital"
-                     data-year="2026"
-                     data-details="Built with HTML, Bootstrap and custom CSS. It includes an articles page where visitors can browse, filter and search ICT articles."
-                     data-tags="HTML,CSS,JavaScript"
-                     data-link="index.html">
-                <div class="work-card-top">
-                    <span class="work-num">04</span><span> — DIGITAL</span>
-                    <i class="bi bi-arrow-up-right"></i>
-                </div>
-                <div class="work-graphic graphic-window"><div class="window-bar"><b></b><b></b><b></b></div><div class="window-content"><span>BUILT</span><strong>WITH CARE.</strong><i></i></div></div>
-                <div class="work-card-bottom"><h3>Portfolio website</h3><span>2026</span></div>
-                <p class="work-card-summary">This site: a responsive portfolio with an ICT articles section.</p>
-            </article>
-        </div>
+        <div class="work-grid" id="workGrid"></div>
 
         <div class="work-cta">
             <p>Have a project in mind?</p>
@@ -200,12 +132,20 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="main.js"></script>
+<script src="projects.js"></script>
+<script src="projects-ui.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  /* category filter (works with ?category=digital too) */
+  const U = window.ProjectsUI;
+  const grid = document.getElementById('workGrid');
   const pills = document.querySelectorAll('.work-filters .topic-pill');
-  const cards = document.querySelectorAll('#workGrid .work-card');
   const empty = document.getElementById('workEmpty');
+
+  /* build the cards from projects.js */
+  grid.innerHTML = (window.PROJECTS || []).map((p, i) => U.cardHTML(p, i + 1, 'work')).join('');
+  const cards = grid.querySelectorAll('.work-card');
+
+  /* category filter (works with ?category=digital too) */
   function applyFilter(cat) {
     let n = 0;
     cards.forEach((c) => {
@@ -221,33 +161,45 @@ document.addEventListener('DOMContentLoaded', () => {
     applyFilter(p.dataset.filter);
     history.replaceState(null, '', p.dataset.filter === 'all' ? 'work.html' : '?category=' + p.dataset.filter);
   }));
-  const initial = new URLSearchParams(location.search).get('category') || 'all';
-  applyFilter(['all','digital','visual','ideas'].includes(initial) ? initial : 'all');
+  const params = new URLSearchParams(location.search);
+  const initial = params.get('category') || 'all';
+  applyFilter(['all', 'digital', 'visual', 'ideas'].includes(initial) ? initial : 'all');
 
-  /* project pop-up */
-  const modal = document.getElementById('projectModal');
-  modal.addEventListener('show.bs.modal', (ev) => {
-    const d = ev.relatedTarget.dataset;
-    document.getElementById('projectModalTitle').textContent = d.title;
-    document.getElementById('projectModalMeta').textContent = [d.category, d.year].filter(Boolean).join(' · ');
-    document.getElementById('projectModalDetails').textContent = d.details;
+  /* project pop-up (for projects without an article) */
+  const modalEl = document.getElementById('projectModal');
+  function fillModal(p) {
+    document.getElementById('projectModalTitle').textContent = p.title;
+    document.getElementById('projectModalMeta').textContent = [U.catLabel(p), p.year].filter(Boolean).join(' · ');
+    document.getElementById('projectModalDetails').textContent = p.details || p.summary || '';
     const tags = document.getElementById('projectModalTags');
     tags.innerHTML = '';
-    (d.tags || '').split(',').filter(Boolean).forEach((t) => {
+    (p.tags || []).forEach((t) => {
       const s = document.createElement('span');
-      s.textContent = '#' + t.trim();
+      s.textContent = '#' + String(t).trim();
       tags.appendChild(s);
     });
     const link = document.getElementById('projectModalLink');
-    const ok = d.link && /^(https?:\/\/|[\w\-./]+\.html)/i.test(d.link);
+    const ok = p.link && /^(https?:\/\/|[\w\-./]+\.html)/i.test(p.link);
     link.hidden = !ok;
-    if (ok) link.href = d.link;
+    if (ok) link.href = p.link;
+  }
+  modalEl.addEventListener('show.bs.modal', (ev) => {
+    const p = U.findProject(ev.relatedTarget?.dataset.slug);
+    if (p) fillModal(p);
   });
-  document.querySelectorAll('.work-card-link').forEach((c) => {
+  grid.querySelectorAll('article.work-card-link').forEach((c) => {
     c.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); }
     });
   });
+
+  /* ?open=slug (links from the home page) opens that project's pop-up */
+  const open = U.findProject(params.get('open'));
+  if (open) {
+    if (U.hasArticle(open)) { location.replace(U.projectUrl(open)); return; }
+    const card = grid.querySelector('[data-slug="' + CSS.escape(open.slug) + '"]');
+    if (card) { applyFilter('all'); fillModal(open); bootstrap.Modal.getOrCreateInstance(modalEl).show(card); }
+  }
 });
 </script>
 </body>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ff6b0b">
+    <meta name="description" content="Portfolio of P.M.S.V. INDUWRA — creative digital work, projects, and contact details.">
+    <title>Project — P.M.S.V. INDUWRA</title>
+
+    <!-- Bootstrap, Bootstrap Icons, and Tailwind CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="project-article.css">
+    <script>
+      tailwind.config = { theme: { extend: { colors: { ember: '#ff6b0b', ink: '#102b35' } } } };
+    </script>
+</head>
+<body>
+<section class="hero-section articles-hero project-hero" id="home">
+    <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="index.html">P.M.S.V. INDUWRA</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="bi bi-list"></i>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a class="nav-link" href="index.html#home">Home</a>
+            <a class="nav-link" href="index.html#about">About Me</a>
+            <a class="nav-link active" href="work.html">Selected Work</a>
+            <a class="nav-link" href="certificate.html">Certificate</a>
+            <a class="nav-link" href="articles.html">Articles</a>
+            <a class="nav-link" href="index.html#contact">Contact</a>
+        </div>
+        <a class="contact-pill" href="index.html#appointment">Appointment</a>
+    </nav>
+
+    <div class="articles-hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> <span id="paEyebrow">SELECTED WORK</span></p>
+        <h1 id="paTitle">Loading…</h1>
+        <p id="paSummary"></p>
+    </div>
+</section>
+
+<main class="site-content">
+    <section class="project-section" id="project">
+        <div class="project-reader">
+            <a class="reader-back" href="work.html"><i class="bi bi-arrow-left"></i> Back to selected work</a>
+            <div id="paRoot" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer site-footer">
+        <div class="footer-grid">
+            <div class="footer-col footer-about">
+                <a class="brand footer-brand" href="index.html#home">P.M.S.V. INDUWRA</a>
+                <p>Bold digital experiences, thoughtful interfaces and visual stories. Made with curiosity and care.</p>
+            </div>
+
+            <nav class="footer-col" aria-label="Footer navigation">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#about">About Me</a></li>
+                    <li><a href="work.html">Selected Work</a></li>
+                    <li><a href="certificate.html">Certificate</a></li>
+                    <li><a href="articles.html">Articles</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer-col">
+                <h4>Get in touch</h4>
+                <ul>
+                    <li><a href="index.html#contact">Contact</a></li>
+                    <li><a href="index.html#appointment">Book an Appointment</a></li>
+                    <li><span class="footer-location"><i class="bi bi-geo-alt"></i> Sri Lanka</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span class="copyright">© <span id="year"></span> INDUWRA. All rights reserved.</span>
+            <a href="#home" class="back-top">BACK TO TOP <i class="bi bi-arrow-up"></i></a>
+        </div>
+    </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+<script src="projects.js"></script>
+<script src="projects-ui.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const U = window.ProjectsUI, esc = U.esc;
+  const root = document.getElementById('paRoot');
+  const slug = new URLSearchParams(location.search).get('p');
+  const p = U.findProject(slug);
+
+  function state(icon, title, text) {
+    root.innerHTML = '<div class="pa-state"><i class="bi ' + icon + '"></i><h2>' + esc(title) + '</h2><p>' + esc(text) +
+      '</p><a class="underlined-link" href="work.html">See all selected work <i class="bi bi-arrow-up-right"></i></a></div>';
+  }
+
+  if (!p) {
+    document.getElementById('paTitle').textContent = 'Project not found';
+    document.title = 'Project not found — P.M.S.V. INDUWRA';
+    return state('bi-folder-x', 'We could not find that project', 'The link may be old or mistyped. You can browse everything from the selected work page.');
+  }
+
+  /* hero + page meta */
+  document.title = p.title + ' — P.M.S.V. INDUWRA';
+  document.getElementById('paEyebrow').textContent = (U.catLabel(p) + (p.year ? ' · ' + p.year : '')).toUpperCase();
+  document.getElementById('paTitle').textContent = p.title;
+  document.getElementById('paSummary').textContent = p.summary || '';
+  const md = document.querySelector('meta[name="description"]');
+  if (md && p.summary) md.setAttribute('content', p.summary);
+
+  if (!U.hasArticle(p)) {
+    return state('bi-journal-text', 'The article is coming soon', 'There is no write-up for “' + p.title + '” yet. ' + (p.details || ''));
+  }
+
+  root.innerHTML = '<div class="pa-state"><i class="bi bi-hourglass-split"></i><h2>Loading article…</h2></div>';
+
+  U.loadArticle(p).then((src) => {
+    const art = U.renderMarkdown(src);
+
+    /* quick facts */
+    const facts = [['Category', U.catLabel(p)], ['Year', p.year], ['Role', p.role],
+                   ['Tools', (p.tools || []).join(', ')], ['Reading time', art.minutes + ' min']]
+      .filter((f) => f[1])
+      .map((f) => '<div class="pa-fact"><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>').join('');
+
+    const cover = p.cover ? '<img class="project-cover pa-zoom" src="' + esc(U.safeUrl(p.cover)) + '" alt="' + esc(p.title) + ' — cover image">' : '';
+    const toc = art.headings.length >= 3
+      ? '<nav class="pa-toc" aria-label="In this article"><strong>In this article</strong><ol>' +
+        art.headings.map((h) => '<li><a href="#' + h.id + '">' + esc(h.text) + '</a></li>').join('') + '</ol></nav>' : '';
+    const tags = (p.tags || []).map((t) => '<span>#' + esc(t) + '</span>').join('');
+    const linkOk = p.link && /^(https?:\/\/|[\w\-./]+\.html)/i.test(p.link);
+    const visit = linkOk ? '<a class="pa-btn" href="' + esc(p.link) + '"' + (/^https?:/i.test(p.link) ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' +
+      esc(p.linkLabel || 'Open project') + ' <i class="bi bi-arrow-up-right"></i></a>' : '';
+
+    /* previous / next article */
+    const withArticle = (window.PROJECTS || []).filter(U.hasArticle);
+    const at = withArticle.findIndex((x) => x.slug === p.slug);
+    const prev = at > 0 ? withArticle[at - 1] : null;
+    const next = at > -1 && at < withArticle.length - 1 ? withArticle[at + 1] : null;
+    const pager = (prev || next)
+      ? '<nav class="pa-pager" aria-label="More articles">' +
+        (prev ? '<a class="pa-prev" href="' + esc(U.projectUrl(prev)) + '"><small>← Previous</small><span>' + esc(prev.title) + '</span></a>' : '') +
+        (next ? '<a class="pa-next" href="' + esc(U.projectUrl(next)) + '"><small>Next →</small><span>' + esc(next.title) + '</span></a>' : '') +
+        '</nav>' : '';
+
+    root.innerHTML =
+      '<dl class="pa-facts">' + facts + '</dl>' + cover + toc +
+      '<article class="project-article reader-content">' + art.html + '</article>' +
+      '<div class="pa-tags"><div class="article-tags">' + tags + '</div>' + (visit ? '<div class="pa-actions">' + visit + '</div>' : '') + '</div>' + pager;
+    if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+  }).catch(() => {
+    state('bi-wifi-off', 'The article could not be loaded',
+      'The file “' + p.article + '” was not found. If you opened this page by double-clicking the file, run it through a local web server (for example VS Code “Live Server”) or publish it — browsers block loading article files from file://.');
+  });
+
+  /* click-to-enlarge images */
+  document.addEventListener('click', (e) => {
+    const img = e.target.closest('img.pa-zoom');
+    if (!img) return;
+    const box = document.createElement('div');
+    box.className = 'pa-lightbox';
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Enlarged image');
+    const cap = img.closest('figure')?.querySelector('figcaption')?.textContent || img.alt || '';
+    box.innerHTML = '<button type="button" aria-label="Close image">&times;</button><img src="' + esc(img.currentSrc || img.src) + '" alt="' + esc(img.alt) + '">' + (cap ? '<p>' + esc(cap) + '</p>' : '');
+    const close = () => { box.remove(); document.removeEventListener('keydown', onKey); img.focus?.(); };
+    const onKey = (ev) => { if (ev.key === 'Escape') close(); };
+    box.addEventListener('click', (ev) => { if (ev.target !== box.querySelector('img')) close(); });
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(box);
+    box.querySelector('button').focus();
+  });
+});
+</script>
+</body>
+</html>
